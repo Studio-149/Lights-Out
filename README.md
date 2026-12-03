@@ -16,7 +16,7 @@ Quick Run is still the default. On the Bar, turn the wheel on the main menu to *
 
 ## Local Versus
 
-Choose **Versus** under the app’s **Start** menu. Two people share one Bar. The screen says whose turn it is; each gets five starts, alternating. Lower median of five clean starts wins. A false start or timeout counts and marks that player DNF; a technical retry keeps the same turn. Equal times draw. Press **Start** after the final result to prepare a rematch with the other player first. Neither solo best changes.
+Choose **Versus** under the app’s **Start** menu. Two people share one Bar. The screen says whose turn it is; each gets five starts, alternating. Lower median of five attempts wins. A false start or timeout scores 5 seconds for that attempt instead of disqualifying the player; a technical retry keeps the same turn. Equal times draw. Press **Start** after the final result to prepare a rematch with the other player first. Neither solo best changes.
 
 ## Playable prototype
 

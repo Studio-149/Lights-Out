@@ -1,4 +1,4 @@
-import { createMatch, seriesMedian, SERIES_LENGTH } from "./match.ts";
+import { createMatch, seriesMedian, SERIES_LENGTH, VERSUS_FOUL_MS } from "./match.ts";
 
 export type Stage = "ready" | "awaiting-release" | "lighting" | "hold" | "extinguishing" | "reacting" | "result" | "closed";
 export type Frame =
@@ -92,13 +92,14 @@ export function createGame(p: Ports) {
       if (outcome !== "retry") match.add(valid ? elapsed : null);
       const summary = match.summary();
       if (summary) {
-        const { one, two, winner, noScore } = summary;
-        draw({ kind: "result", text: noScore ? "NO SCORE" : winner === null ? "DRAW" : "P" + winner + " WINS",
-          caption: noScore ? "START REMATCH" : (one ?? "DNF") + " VS " + (two ?? "DNF") + " MS",
+        const { one, two, winner } = summary;
+        draw({ kind: "result", text: winner === null ? "DRAW" : "P" + winner + " WINS",
+          caption: one + " VS " + two + " MS",
           record: false });
       } else {
         const { player, attempt } = match.turn();
-        draw({ kind: "result", text, caption: "P" + player + " " + attempt + "/5  START", record: false });
+        const penalty = outcome === "jump" || outcome === "timeout" ? (VERSUS_FOUL_MS / 1000) + "S " : "";
+        draw({ kind: "result", text, caption: penalty + "P" + player + " " + attempt + "/5" + (penalty ? " START" : "  START"), record: false });
       }
       return;
     }

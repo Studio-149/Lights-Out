@@ -209,12 +209,12 @@ test("Versus alternates players, shows median winner, swaps rematch order and ne
   await h.start();await h.runLateTimer(2000);
   assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P2 1/5  START");
   await h.start();h.button("press");h.button("release");await h.flush();
-  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P1 1/5  START");
+  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"5S P1 1/5 START");
 });
 
-test("Versus reports a draw, one DNF, or no score without making up a winner", async () => {
+test("Versus scores repeated fouls as five seconds, including a draw if both foul all attempts", async () => {
   for (const [p1,p2,expected,caption] of [
-    [200,200,"DRAW","200 VS 200 MS"], [null,210,"P2 WINS","DNF VS 210 MS"], [null,null,"NO SCORE","START REMATCH"],
+    [200,200,"DRAW","200 VS 200 MS"], [null,210,"P2 WINS","5000 VS 210 MS"], [null,null,"DRAW","5000 VS 5000 MS"],
   ] as const) {
     const h=rig(undefined,undefined,"versus");
     for(let i=0;i<10;i++){
@@ -225,4 +225,15 @@ test("Versus reports a draw, one DNF, or no score without making up a winner", a
     }
     assert.deepEqual(h.frames.at(-1),{kind:"result",text:expected,caption,record:false});
   }
+});
+
+test("both Versus players can foul once and still get a meaningful median", async () => {
+  const h=rig(undefined,undefined,"versus");
+  for (const [i,ms] of [null,null,120,190,130,220,170,250,450,280].entries()) {
+    await h.start();
+    if (ms!==null) await h.elapsed(5000+ms);
+    h.button("press"); h.button("release"); await h.flush();
+    if (i===0) assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"5S P2 1/5 START");
+  }
+  assert.deepEqual(h.frames.at(-1),{kind:"result",text:"P1 WINS",caption:"170 VS 250 MS",record:false});
 });

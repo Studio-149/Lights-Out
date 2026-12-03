@@ -59,3 +59,8 @@
 
 - Local Versus under the existing Start menu, with five turns per player and a median winner. Native Setup remains the sole sound control. Versus does not read or write solo records.
 - Seventeen tests, typecheck, and package build passed. Stock 1.5.1 emulator ran all ten turns: Player 1 fouled, Player 2 completed five starts and won, and the rematch showed Player 2 first. Both pre-existing records were unchanged. See [final run log](emulator/lights-out-v0100-log.json) and [winner](emulator/lights-out-v0100-winner-front@4x.png).
+
+## Lights Out 0.11.0
+
+- Versus fouls now use one 5000 ms attempt, with a 5S notice at handoff. A technical retry is still free. Solo score rules are unchanged.
+- Eighteen tests, typecheck and package build passed. Stock 1.5.1 emulator reproduced fouls by both players through all ten turns and showed a numeric draw and rematch. The mixed-result unit case verified a meaningful winner when both foul once. Both solo records were unchanged. See [penalty](emulator/lights-out-v0110-penalty-front@4x.png) and [draw](emulator/lights-out-v0110-draw-front@4x.png).
