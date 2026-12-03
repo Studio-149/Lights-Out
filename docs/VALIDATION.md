@@ -44,3 +44,8 @@
 
 - Quick Play remains default. Five Runs is an optional mode with a distinct saved median. Unit tests cover exact median, restarting, faults, retries, and record isolation.
 - Twelve tests, typecheck and package build passed. Stock 1.5.1 emulator completed all five blackouts and scored a 270 ms median, retained Quick Play's 210 ms best and existing mute setting, and reopened with the saved median. See the [run log](emulator/lights-out-v070-log.json).
+
+## Lights Out 0.8.0
+
+- Main menu opens on Quick Run; Start immediately arms it. Turn the wheel to Five Runs or Setup and click OK. Setup changes only the game’s sound, remembers the choice, and uses the previous native preference until a choice is made.
+- Fourteen tests, typecheck and package build passed. Stock 1.5.1 emulator verified the default direct start, physical-style wheel navigation, one scored challenge attempt with a true black frame, and sound that persisted across relaunch. Both existing records were unchanged. See [run log](emulator/lights-out-v080-log.json) and [opening screen](emulator/lights-out-v080-menu-front@4x.png).

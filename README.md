@@ -6,17 +6,17 @@
 
 An offline race-start reaction game for BUSY Bar, by **Studio 149**.
 
-Press and release **Start** to begin. Five red lights come on. Each red light plays a short original pip at the Bar’s current volume; lights-out itself is silent. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Release Start after a result, then tap it once more for an instant rematch. The fastest valid time is saved on the Bar, including after reopening the app. A short **Back** cancels the attempt, or exits from Ready.
+The opening menu defaults to **Quick Run**: press and release **Start** to begin. Turn the wheel to browse and click **OK** to select. Five red lights come on. Each red light plays a short original pip at the Bar’s current volume; lights-out itself is silent. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Release Start after a result, then tap it once more for an instant rematch. The fastest valid time is saved on the Bar, including after reopening the app. A short **Back** cancels the attempt, returns from Ready to the menu, or exits the app from the menu.
 
 ![Five red lights on the BUSY Bar front display](docs/emulator/lights-out-v030-grid-front@4x.png)
 
 ## Five Runs
 
-Quick Play is still the default. In the Bar web interface, choose **Apps → Lights Out → Settings → Play mode → Five Runs**, then reopen the app. Score five clean starts and the middle time is your result. Jump starts and timeouts count as attempts and make that series ineligible for a record. A technical RETRY does not consume an attempt. Back abandons the current series. Five Runs keeps its own best.
+Quick Run is still the default. On the Bar, turn the wheel on the main menu to **Five Runs**, then select it. Score five clean starts and the middle time is your result. Jump starts and timeouts count as attempts and make that series ineligible for a record. A technical RETRY does not consume an attempt. Back abandons the current series. Five Runs keeps its own best.
 
 ## Playable prototype
 
-The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. For quiet play, open the BUSY Bar web interface, choose **Apps → Lights Out → Settings**, turn off **Start-light sound**, and reopen the game. This does not change the Bar’s main volume.
+The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. For quiet play, open **Setup** from the app menu. Click **OK** to toggle sound and **Back** to return. Your choice is saved, and it does not change the Bar’s main volume. The previous native sound preference is kept as the default until you choose a value in Setup.
 
 - [Validation and physical test checklist](docs/VALIDATION.md)
 - [App brief](docs/APP-BRIEF.md) and [original first development task](docs/FIRST-TASK.md)

@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 74.2 of 128 KiB",
+    "time": 1796334335539,
+    "at": 1796334335539
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796334335955,
+    "at": 1796334335955
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796334346125,\"ack\":1796334346164,\"press\":1796334346419,\"sinceRequest\":294,\"sinceAck\":255}",
+    "time": 1796334346421,
+    "at": 1796334346421
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 74.2 of 128 KiB",
+    "time": 1796334348777,
+    "at": 1796334348778
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796334349235,
+    "at": 1796334349236
+  },
+  {
+    "kind": "system",
+    "text": "Audio: /ext/user_assets/dev.studio149.lightsout/sounds/grid-pip.snd, 0.1 s",
+    "time": 1796334350126,
+    "at": 1796334350126
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 73.9 of 128 KiB",
+    "time": 1796334350500,
+    "at": 1796334350501
+  }
+]

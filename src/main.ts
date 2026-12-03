@@ -1,13 +1,14 @@
 import { device } from "@shared/device";
 import manifest from "./appmeta/manifest.json";
 import { createGame, type Frame } from "./game";
+import { createMenu, type MenuFrame, type PlayMode } from "./menu";
 
 type Elements = Parameters<typeof device.DisplayDraw>[0]["elements"];
 function rectangle(id: string, x: number, y: number, width: number, height: number, color: string, z: number, radius = 0): Elements[number] {
   return { type: "rectangle", id, x, y, width, height, radius, fill: "solid", fill_colors: [color], border_width: 0, z_index: z };
 }
 
-function elements(frame: Frame): Elements {
+function elements(frame: Frame | MenuFrame): Elements {
   const full = (z: number) => rectangle("cover", 0, 0, 72, 16, "#000000FF", z);
   if (frame.kind === "black") return [full(10)];
   const result: Elements = [full(0)];
@@ -22,7 +23,7 @@ function elements(frame: Frame): Elements {
   }
   // The draw service retains elements by ID; explicitly hide the other page's elements.
   const warning = frame.kind === "result" && (frame.text === "JUMP START" || frame.text === "TOO LATE" || frame.text === "NO SCORE");
-  const accent = grid ? clear : frame.kind === "ready" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
+  const accent = grid ? clear : frame.kind === "setup" ? "#79ABFFFF" : frame.kind !== "result" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
   const subdued = grid ? clear : "#444856FF";
   result.push(
     rectangle("rail", 0, 2, 1, 12, accent, 1),
@@ -41,23 +42,39 @@ function elements(frame: Frame): Elements {
 }
 
 let game: ReturnType<typeof createGame> | undefined;
-const unbind = listen("input", (event) => game?.input(event.key, event.action));
+let menu: ReturnType<typeof createMenu> | undefined;
+let displayTail: Promise<void> = Promise.resolve();
+let selectionRender = 0;
+const soundKey = "menu-sound-v1";
 
-function boot(values?: Record<string, unknown>) {
-  const challenge = values?.play_mode === "five";
-  const cuesEnabled = values?.start_sound !== false;
-  const recordKey = challenge ? "best-five-median-v1" : "best-approx-ms-v1";
+function draw(frame: Frame | MenuFrame, stillWanted = () => true): Promise<void> {
+  const request = displayTail.then(async () => {
+    if (stillWanted()) {
+      await device.DisplayDraw({ application_name: manifest.id, priority: 50, elements: elements(frame) });
+    }
+  });
+  // Keep the display lane usable after an error; the game still sees the error for this frame.
+  displayTail = request.catch(() => {});
+  return request;
+}
+
+const unbind = listen("input", (event) => {
+  if (game) game.input(event.key, event.action);
+  else menu?.input(event.key, event.action);
+});
+
+function startGame(mode: PlayMode, immediate: boolean, sound: boolean) {
+  selectionRender++;
+  const recordKey = mode === "five" ? "best-five-median-v1" : "best-approx-ms-v1";
   game = createGame({
-    mode: challenge ? "five" : "quick",
+    mode,
     now: () => Date.now(),
     random: () => Math.random(),
     later: (fn, ms) => setTimeout(fn, ms),
     cancel: (id) => clearTimeout(id),
-    draw: async (frame) => {
-      await device.DisplayDraw({ application_name: manifest.id, priority: 50, elements: elements(frame) });
-    },
+    draw: (frame) => draw(frame),
     lightCue: () => {
-      if (!cuesEnabled) return;
+      if (!sound) return;
       void fetch("http://localhost/api/audio/play", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -71,7 +88,26 @@ function boot(values?: Record<string, unknown>) {
       load: () => localStorage.getItem(recordKey),
       save: (best) => localStorage.setItem(recordKey, best),
     },
-    exit: () => { setTimeout(() => unbind(), 0); },
+    exit: () => { game = undefined; menu?.resume(); },
+  });
+  if (immediate) game.input("start", "press");
+}
+
+function boot(values?: Record<string, unknown>) {
+  let sound = values?.start_sound !== false;
+  try {
+    const saved = localStorage.getItem(soundKey);
+    if (saved === "on" || saved === "off") sound = saved === "on";
+  } catch { /* The native default is enough. */ }
+  menu = createMenu({
+    sound,
+    draw: (frame) => {
+      const current = ++selectionRender;
+      void draw(frame, () => !game && current === selectionRender).catch(() => {});
+    },
+    saveSound: (enabled) => localStorage.setItem(soundKey, enabled ? "on" : "off"),
+    start: startGame,
+    exit: () => { selectionRender++; setTimeout(unbind, 0); },
   });
 }
 

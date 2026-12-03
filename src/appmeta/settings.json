@@ -2,26 +2,10 @@
   "format_version": 1,
   "version": 1,
   "fields": {
-    "play_mode": {
-      "type": "enum",
-      "label": "Play mode",
-      "description": "Quick Play is one start. Five Runs records the median of five clean starts. Reopen after changing mode.",
-      "default": "quick",
-      "options": [
-        {
-          "value": "quick",
-          "label": "Quick Play"
-        },
-        {
-          "value": "five",
-          "label": "Five Runs"
-        }
-      ]
-    },
     "start_sound": {
       "type": "boolean",
       "label": "Start-light sound",
-      "description": "One pip per red light. Lights-out stays silent. Reopen Lights Out after changing this.",
+      "description": "Default for installs that have not changed sound in Lights Out's own Setup.",
       "default": true
     }
   }
