@@ -3,6 +3,9 @@ import manifest from "./appmeta/manifest.json";
 import { createGame, type Frame } from "./game";
 import { createMenu, type MenuFrame, type PlayMode } from "./menu";
 import { VERSUS_LENGTH } from "./match.ts";
+import { playerName } from "./names";
+
+let playerNames = ["PLAYER 1", "PLAYER 2"];
 
 type Elements = Parameters<typeof device.DisplayDraw>[0]["elements"];
 function rectangle(id: string, x: number, y: number, width: number, height: number, color: string, z: number, radius = 0): Elements[number] {
@@ -10,9 +13,10 @@ function rectangle(id: string, x: number, y: number, width: number, height: numb
 }
 
 function elements(frame: Frame | MenuFrame): Elements {
-  const full = (z: number) => rectangle("cover", 0, 0, 72, 16, "#000000FF", z);
+  const full = (z: number, color = "#000000FF") => rectangle("cover", 0, 0, 72, 16, color, z);
   if (frame.kind === "black") return [full(10)];
-  const result: Elements = [full(0)];
+  const turn = frame.kind === "turn";
+  const result: Elements = [full(0, turn ? (frame.player === 1 ? "#260810FF" : "#07172DFF") : "#000000FF")];
   const clear = "#00000000";
   const grid = frame.kind === "lamps";
   for (let i = 0; i < 5; i++) {
@@ -24,8 +28,8 @@ function elements(frame: Frame | MenuFrame): Elements {
   }
   // The draw service retains elements by ID; explicitly hide the other page's elements.
   const warning = frame.kind === "result" && (frame.text === "JUMP START" || frame.text === "TOO LATE" || frame.text === "NO SCORE");
-  const accent = grid ? clear : frame.kind === "turn" && frame.player === 2 ? "#79ABFFFF" : frame.kind !== "result" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
-  const subdued = grid ? clear : "#444856FF";
+  const accent = grid || turn ? clear : frame.kind !== "result" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
+  const subdued = grid || turn ? clear : "#444856FF";
   result.push(
     rectangle("rail", 0, 2, 1, 12, accent, 1),
     rectangle("curb1", 70, 2, 2, 2, accent, 1),
@@ -33,7 +37,7 @@ function elements(frame: Frame | MenuFrame): Elements {
     rectangle("curb3", 70, 8, 2, 2, accent, 1),
     rectangle("curb4", 69, 11, 3, 1, subdued, 1),
   );
-  const title = grid ? " " : frame.kind === "turn" ? "PLAYER " + frame.player : frame.kind === "ready" ? (frame.challenge ? "FIVE RUNS" : "LIGHTS OUT") : frame.text === "JUMP START" ? "TOO SOON" : frame.text.toUpperCase();
+  const title = grid ? " " : frame.kind === "turn" ? playerNames[frame.player - 1] : frame.kind === "ready" ? (frame.challenge ? "FIVE RUNS" : "LIGHTS OUT") : frame.text === "JUMP START" ? "TOO SOON" : frame.text.toUpperCase();
   const sub = grid ? " " : frame.kind === "turn" ? frame.attempt + "/" + VERSUS_LENGTH + "  START" : frame.kind === "ready" ? (frame.best === null ? "PRESS START" : "BEST ~" + frame.best + "  START") : frame.caption;
   result.push(
     { type: "text", id: "title", text: title, font: "bold", color: "#F4F5F9FF", align: "top_mid", x: 34, y: 1, z_index: 2 },
@@ -96,6 +100,7 @@ function startGame(mode: PlayMode, immediate: boolean) {
 
 function boot(values?: Record<string, unknown>) {
   sound = values?.start_sound !== false;
+  playerNames = [playerName(values?.player_one, 1), playerName(values?.player_two, 2)];
   menu = createMenu({
     draw: (frame) => {
       const current = ++selectionRender;

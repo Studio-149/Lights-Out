@@ -69,3 +69,8 @@
 
 - Versus uses three starts per player (six total), the middle result, and the same foul and rematch rules. Solo Five Runs still uses five.
 - Eighteen tests, typecheck, and package build passed. Stock 1.5.1 emulator displayed 1/3 and the final handoff, finished after six attempts, and started the rematch with the other player. Both solo records were unchanged.
+
+## Lights Out 0.13.0
+
+- Versus shows a full-screen player card before every first, subsequent, retry and rematch turn. A quick press on the previous result displays the card instead of arming the wrong player. Names can be set locally; generic names remain the default.
+- Twenty tests, typecheck and package build passed. Official stock 1.5.1 emulator ran six alternating turns, verified named handoffs, the early-press gate, silent blackout, and both saved solo records. Native catalog screenshots are captured from this run. Physical reaction latency remains uncalibrated; app times are approximate.

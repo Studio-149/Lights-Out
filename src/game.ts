@@ -31,6 +31,7 @@ type Work = { frame: Frame; token: number; onStart?: () => void; onAck?: () => v
 
 export const LIGHT_MS = 1000;
 export const TIMEOUT_MS = 5000;
+export const HANDOFF_MS = 1200;
 const MAX_DRAW_MS = 1000;
 const MAX_TIMER_SLIP_MS = 500;
 
@@ -64,12 +65,19 @@ export function createGame(p: Ports) {
   let stage: Stage = "ready";
   let token = 0;
   let down = false;
+  let turnVisible = false;
   let timer: number | undefined;
   let queued: Work | undefined;
   let drawing = false;
   let request: number | null = null;
   let ack: number | null = null;
   let press: number | null = null;
+
+  function showMatchTurn() {
+    stage = "ready";
+    turnVisible = false;
+    draw(readyFrame(), () => { turnVisible = true; });
+  }
 
   function invalidate() {
     token++;
@@ -99,7 +107,14 @@ export function createGame(p: Ports) {
       } else {
         const { player, attempt } = match.turn();
         const penalty = outcome === "jump" || outcome === "timeout" ? (VERSUS_FOUL_MS / 1000) + "S " : "";
-        draw({ kind: "result", text, caption: penalty + "P" + player + " " + attempt + "/" + VERSUS_LENGTH + (penalty ? " START" : "  START"), record: false });
+        draw({ kind: "result", text, caption: penalty + "P" + player + " " + attempt + "/" + VERSUS_LENGTH + " NEXT", record: false }, () => {
+          const owner = token;
+          timer = p.later(() => {
+            if (owner !== token) return;
+            timer = undefined;
+            showMatchTurn();
+          }, HANDOFF_MS);
+        });
       }
       return;
     }
@@ -197,7 +212,7 @@ export function createGame(p: Ports) {
       invalidate();
       stage = wasReady ? "closed" : "ready";
       if (wasReady) { if (!drawing) p.exit(); }
-      else { attempts.length = 0; match?.reset(false); draw(readyFrame()); }
+      else { attempts.length = 0; if (match) { match.reset(false); showMatchTurn(); } else draw(readyFrame()); }
       return;
     }
     if (key !== "start") return;
@@ -211,12 +226,15 @@ export function createGame(p: Ports) {
     const entered = p.now();
     down = true;
     if (stage === "ready" || stage === "result") {
+      if (match && stage === "ready" && !turnVisible) {
+        if (!drawing) showMatchTurn();
+        return;
+      }
       invalidate();
-      // A rematch explicitly shows the new starting player; this press cannot start their attempt.
-      if (match?.summary()) {
-        match.reset(true);
-        stage = "ready";
-        draw(readyFrame());
+      // Start on a result reveals the next player early, but never fires their round.
+      if (match && stage === "result") {
+        if (match.summary()) match.reset(true);
+        showMatchTurn();
         return;
       }
       if (attempts.length === SERIES_LENGTH) attempts.length = 0;
@@ -238,6 +256,7 @@ export function createGame(p: Ports) {
     }
   }
 
-  draw(readyFrame());
+  if (match) showMatchTurn();
+  else draw(readyFrame());
   return { input, state: () => stage };
 }

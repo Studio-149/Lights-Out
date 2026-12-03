@@ -16,7 +16,7 @@ Quick Run is still the default. On the Bar, turn the wheel on the main menu to *
 
 ## Local Versus
 
-Choose **Versus** under the app’s **Start** menu. Two people share one Bar. The screen says whose turn it is; each gets three starts, alternating. Lower median of three attempts wins. A false start or timeout scores 5 seconds for that attempt instead of disqualifying the player; a technical retry keeps the same turn. Equal times draw. Press **Start** after the final result to prepare a rematch with the other player first. Neither solo best changes.
+Choose **Versus** under the app’s **Start** menu. Two people share one Bar. A full-screen player card says whose turn it is before every start. Each gets three starts, alternating. Lower median of three attempts wins. A false start or timeout scores 5 seconds for that attempt instead of disqualifying the player; a technical retry keeps the same turn. Equal times draw. Press **Start** after the final result to prepare a rematch with the other player first. Neither solo best changes. Optional names are set in the local Bar web interface under **Apps → Lights Out → Settings**. Leave them blank to use **PLAYER 1** and **PLAYER 2**.
 
 ## Playable prototype
 
@@ -46,3 +46,11 @@ npm run app:run
 ```
 
 For a loopback emulator use the same commands with `-- --addr 127.0.0.1:<device-port>` after `app:install` and `app:run`. Do not pass an address to the build. No accounts, external service, or private Lab checkout are required. The [Studio 149 Lab](https://github.com/Studio-149/BUSY-Bar-Lab) is optional maintainer context.
+
+## Catalog and license
+
+- [Catalog submission checklist](docs/SUBMISSION.md)
+- [Changelog](CHANGELOG.md)
+- [MIT license](LICENSE)
+
+Lights Out is an independent Studio 149 app. Its artwork and sounds are original. No official racing or game audio is included.

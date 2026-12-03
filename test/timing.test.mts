@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createGame, type Frame, type Timing } from "../src/game.ts";
+import { createGame, HANDOFF_MS, type Frame, type Timing } from "../src/game.ts";
 
 function rig(scores?: { load(): string | null; save(best: string): void }, lightCue?: (count: number) => void, mode?: "quick" | "five" | "versus") {
   let now = 10000, id = 0, exited = 0;
@@ -199,17 +199,19 @@ test("Versus alternates players, shows median winner, swaps rematch order and ne
   assert.deepEqual(h.frames.at(-1),{kind:"turn",player:1,attempt:1});
   for (const [i,ms] of [310,230,200,210,280,190].entries()) {
     await h.start();await h.elapsed(5000+ms);h.button("press");h.button("release");await h.flush();
-    if(i===0)assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P2 1/3  START");
-    if(i===3)assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P1 3/3  START");
+    if(i===0)assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P2 1/3 NEXT");
+    if(i===3)assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P1 3/3 NEXT");
+    if(i<5) await h.elapsed(HANDOFF_MS);
   }
   assert.deepEqual(h.frames.at(-1),{kind:"result",text:"P2 WINS",caption:"280 VS 210 MS",record:false});
   await h.start();
   assert.deepEqual(h.frames.at(-1),{kind:"turn",player:2,attempt:1});
   assert.equal(h.g.state(),"ready");
   await h.start();await h.runLateTimer(2000);
-  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P2 1/3  START");
+  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P2 1/3 NEXT");
+  await h.elapsed(HANDOFF_MS);
   await h.start();h.button("press");h.button("release");await h.flush();
-  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"5S P1 1/3 START");
+  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"5S P1 1/3 NEXT");
 });
 
 test("Versus scores repeated fouls as five seconds, including a draw if both foul all attempts", async () => {
@@ -217,11 +219,13 @@ test("Versus scores repeated fouls as five seconds, including a draw if both fou
     [200,200,"DRAW","200 VS 200 MS"], [null,210,"P2 WINS","5000 VS 210 MS"], [null,null,"DRAW","5000 VS 5000 MS"],
   ] as const) {
     const h=rig(undefined,undefined,"versus");
+    await h.flush();
     for(let i=0;i<6;i++){
       await h.start();
       const ms=i%2===0?p1:p2;
       if(ms!==null)await h.elapsed(5000+ms);
       h.button("press");h.button("release");await h.flush();
+      if(i<5) await h.elapsed(HANDOFF_MS);
     }
     assert.deepEqual(h.frames.at(-1),{kind:"result",text:expected,caption,record:false});
   }
@@ -229,11 +233,25 @@ test("Versus scores repeated fouls as five seconds, including a draw if both fou
 
 test("both Versus players can foul once and still get a meaningful median", async () => {
   const h=rig(undefined,undefined,"versus");
+  await h.flush();
   for (const [i,ms] of [null,null,120,190,170,250].entries()) {
     await h.start();
     if (ms!==null) await h.elapsed(5000+ms);
     h.button("press"); h.button("release"); await h.flush();
-    if (i===0) assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"5S P2 1/3 START");
+    if (i===0) assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"5S P2 1/3 NEXT");
+    if(i<5) await h.elapsed(HANDOFF_MS);
   }
   assert.deepEqual(h.frames.at(-1),{kind:"result",text:"P1 WINS",caption:"170 VS 250 MS",record:false});
+});
+
+test("Versus gives every player a full-screen turn card before another start can arm", async () => {
+  const h=rig(undefined,undefined,"versus"); await h.flush();
+  assert.deepEqual(h.frames.at(-1),{kind:"turn",player:1,attempt:1});
+  await h.start();h.button("press");h.button("release");await h.flush();
+  await h.elapsed(HANDOFF_MS-1);assert.equal(h.frames.at(-1)?.kind,"result");
+  await h.elapsed(1);assert.deepEqual(h.frames.at(-1),{kind:"turn",player:2,attempt:1});
+  await h.start();h.button("press");h.button("release");await h.flush();
+  await h.start();assert.deepEqual(h.frames.at(-1),{kind:"turn",player:1,attempt:2});
+  assert.equal(h.g.state(),"ready");
+  await h.start();assert.equal(h.g.state(),"lighting");
 });

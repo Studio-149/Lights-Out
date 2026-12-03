@@ -7,6 +7,22 @@
       "label": "Start-light sound",
       "description": "One pip per red light. Lights-out stays silent.",
       "default": true
+    },
+    "player_one": {
+      "type": "string",
+      "label": "Player 1 name",
+      "description": "Optional Versus display name, up to 9 characters. Edit in the local web interface.",
+      "default": "",
+      "min_length": 0,
+      "max_length": 9
+    },
+    "player_two": {
+      "type": "string",
+      "label": "Player 2 name",
+      "description": "Optional Versus display name, up to 9 characters. Edit in the local web interface.",
+      "default": "",
+      "min_length": 0,
+      "max_length": 9
     }
   }
 }

@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "app",
+    "text": "Installed dev.studio149.lightsout 0.13.0",
+    "time": 1796335988332,
+    "at": 1796335988332
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796335988443,
+    "at": 1796335988443
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796335996600,\"ack\":1796335996638,\"press\":1796335996935,\"sinceRequest\":335,\"sinceAck\":297}",
+    "time": 1796335996935,
+    "at": 1796335996936
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796335999667,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796335999667,
+    "at": 1796335999667
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796336001630,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796336001631,
+    "at": 1796336001631
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796336003579,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796336003580,
+    "at": 1796336003580
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796336005527,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796336005527,
+    "at": 1796336005527
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796336007473,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796336007474,
+    "at": 1796336007474
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796336009431,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796336009432,
+    "at": 1796336009432
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 77.9 of 128 KiB",
+    "time": 1796336010295,
+    "at": 1796336010295
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796336010763,
+    "at": 1796336010764
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796336012644,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796336012645,
+    "at": 1796336012645
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 77.4 of 128 KiB",
+    "time": 1796336013502,
+    "at": 1796336013503
+  }
+]
