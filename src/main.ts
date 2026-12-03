@@ -23,7 +23,7 @@ function elements(frame: Frame | MenuFrame): Elements {
   }
   // The draw service retains elements by ID; explicitly hide the other page's elements.
   const warning = frame.kind === "result" && (frame.text === "JUMP START" || frame.text === "TOO LATE" || frame.text === "NO SCORE");
-  const accent = grid ? clear : frame.kind === "setup" ? "#79ABFFFF" : frame.kind !== "result" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
+  const accent = grid ? clear : frame.kind !== "result" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
   const subdued = grid ? clear : "#444856FF";
   result.push(
     rectangle("rail", 0, 2, 1, 12, accent, 1),
@@ -45,7 +45,7 @@ let game: ReturnType<typeof createGame> | undefined;
 let menu: ReturnType<typeof createMenu> | undefined;
 let displayTail: Promise<void> = Promise.resolve();
 let selectionRender = 0;
-const soundKey = "menu-sound-v1";
+let sound = true;
 
 function draw(frame: Frame | MenuFrame, stillWanted = () => true): Promise<void> {
   const request = displayTail.then(async () => {
@@ -63,7 +63,7 @@ const unbind = listen("input", (event) => {
   else menu?.input(event.key, event.action);
 });
 
-function startGame(mode: PlayMode, immediate: boolean, sound: boolean) {
+function startGame(mode: PlayMode, immediate: boolean) {
   selectionRender++;
   const recordKey = mode === "five" ? "best-five-median-v1" : "best-approx-ms-v1";
   game = createGame({
@@ -94,18 +94,12 @@ function startGame(mode: PlayMode, immediate: boolean, sound: boolean) {
 }
 
 function boot(values?: Record<string, unknown>) {
-  let sound = values?.start_sound !== false;
-  try {
-    const saved = localStorage.getItem(soundKey);
-    if (saved === "on" || saved === "off") sound = saved === "on";
-  } catch { /* The native default is enough. */ }
+  sound = values?.start_sound !== false;
   menu = createMenu({
-    sound,
     draw: (frame) => {
       const current = ++selectionRender;
       void draw(frame, () => !game && current === selectionRender).catch(() => {});
     },
-    saveSound: (enabled) => localStorage.setItem(soundKey, enabled ? "on" : "off"),
     start: startGame,
     exit: () => { selectionRender++; setTimeout(unbind, 0); },
   });

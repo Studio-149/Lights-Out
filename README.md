@@ -6,7 +6,7 @@
 
 An offline race-start reaction game for BUSY Bar, by **Studio 149**.
 
-The opening menu defaults to **Quick Run**: press and release **Start** to begin. Turn the wheel to browse and click **OK** to select. Five red lights come on. Each red light plays a short original pip at the Bar’s current volume; lights-out itself is silent. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Release Start after a result, then tap it once more for an instant rematch. The fastest valid time is saved on the Bar, including after reopening the app. A short **Back** cancels the attempt, returns from Ready to the menu, or exits the app from the menu.
+From the Bar’s **Lights Out → Start**, the game opens on **Quick Run**. Press and release **Start** to begin, or turn the wheel to **Five Runs** and click **OK** to select. Five red lights come on. Each red light plays a short original pip at the Bar’s current volume; lights-out itself is silent. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Release Start after a result, then tap it once more for an instant rematch. The fastest valid time is saved on the Bar, including after reopening the app. A short **Back** cancels the attempt, returns from Ready to the menu, or exits the app from the menu.
 
 ![Five red lights on the BUSY Bar front display](docs/emulator/lights-out-v030-grid-front@4x.png)
 
@@ -16,7 +16,7 @@ Quick Run is still the default. On the Bar, turn the wheel on the main menu to *
 
 ## Playable prototype
 
-The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. For quiet play, open **Setup** from the app menu. Click **OK** to toggle sound and **Back** to return. Your choice is saved, and it does not change the Bar’s main volume. The previous native sound preference is kept as the default until you choose a value in Setup.
+The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. For quiet play, choose **Setup** instead of **Start** on the Bar’s Lights Out app card. **Start-light sound** lives there only and does not change the Bar’s main volume.
 
 - [Validation and physical test checklist](docs/VALIDATION.md)
 - [App brief](docs/APP-BRIEF.md) and [original first development task](docs/FIRST-TASK.md)

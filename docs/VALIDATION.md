@@ -49,3 +49,8 @@
 
 - Main menu opens on Quick Run; Start immediately arms it. Turn the wheel to Five Runs or Setup and click OK. Setup changes only the game’s sound, remembers the choice, and uses the previous native preference until a choice is made.
 - Fourteen tests, typecheck and package build passed. Stock 1.5.1 emulator verified the default direct start, physical-style wheel navigation, one scored challenge attempt with a true black frame, and sound that persisted across relaunch. Both existing records were unchanged. See [run log](emulator/lights-out-v080-log.json) and [opening screen](emulator/lights-out-v080-menu-front@4x.png).
+
+## Lights Out 0.9.0
+
+- Stock launcher **Setup** is again the only home for game sound. Stock launcher **Start** opens the two-entry play picker; no duplicate Setup. Quick Run still starts immediately with Start.
+- Fourteen tests, typecheck and package build passed. Walked both routes with the stock 1.5.1 emulator buttons, saw Start-light sound under native Setup, verified only Quick Run and Five Runs under Start, and verified direct Start, existing mute, and both records. See [launcher](emulator/lights-out-v090-launcher-front@4x.png), [native Setup](emulator/lights-out-v090-setup-back@4x.png), and [play picker](emulator/lights-out-v090-quick-front@4x.png).

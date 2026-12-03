@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "app",
+    "text": "Installed dev.studio149.lightsout 0.9.0",
+    "time": 1796334543420,
+    "at": 1796334543420
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796334543536,
+    "at": 1796334543537
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 71.6 of 128 KiB",
+    "time": 1796334544440,
+    "at": 1796334544440
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796334549214,
+    "at": 1796334549214
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 73.4 of 128 KiB",
+    "time": 1796334551502,
+    "at": 1796334551502
+  }
+]

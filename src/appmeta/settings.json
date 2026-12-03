@@ -5,7 +5,7 @@
     "start_sound": {
       "type": "boolean",
       "label": "Start-light sound",
-      "description": "Default for installs that have not changed sound in Lights Out's own Setup.",
+      "description": "One pip per red light. Lights-out stays silent.",
       "default": true
     }
   }
