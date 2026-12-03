@@ -20,6 +20,7 @@ type Ports = {
   draw(frame: Frame): Promise<void>;
   report(value: Timing): void;
   exit(): void;
+  lightCue?(count: number): void;
   scores?: { load(): string | null; save(best: string): void };
 };
 type Work = { frame: Frame; token: number; onStart?: () => void; onAck?: () => void };
@@ -128,6 +129,9 @@ export function createGame(p: Ports) {
   function lamps(count: number) {
     stage = "lighting";
     draw({ kind: "lamps", count }, () => {
+      // Only a current, acknowledged red-lamp frame can trigger audio.
+      // Audio does not gate the next lamp or run during the reaction window.
+      try { p.lightCue?.(count); } catch { /* Audio is optional. */ }
       if (count < 5) { wait(LIGHT_MS, () => lamps(count + 1)); return; }
       stage = "hold";
       wait(1000 + Math.floor(p.random() * 3001), extinguish);

@@ -2,14 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createGame, type Frame, type Timing } from "../src/game.ts";
 
-function rig(scores?: { load(): string | null; save(best: string): void }) {
+function rig(scores?: { load(): string | null; save(best: string): void }, lightCue?: (count: number) => void) {
   let now = 10000, id = 0, exited = 0;
   let delay = false, fail = false;
   let complete: (() => void) | undefined;
   const timers = new Map<number, { at: number; fn(): void }>();
   const frames: Frame[] = [], reports: Timing[] = [];
   const g = createGame({
-    scores,
+    scores, lightCue,
     now: () => now,
     random: () => 0,
     later: (fn, ms) => { timers.set(++id, { at: now + ms, fn }); return id; },
@@ -141,4 +141,22 @@ test("bad or unavailable storage never blocks the game or shows an invalid best"
     assert.equal(h.reports[0].outcome,"reaction");
     h.back();await h.flush();assert.deepEqual(h.frames.at(-1),{kind:"ready",best:200});
   }
+});
+
+test("plays exactly one cue per acknowledged red light, never for lights out", async () => {
+  const cues: number[] = [];
+  const h = rig(undefined, (count) => { cues.push(count); });
+  await h.start(); await h.elapsed(5000); await h.elapsed(210);
+  h.button("press"); await h.flush();
+  assert.deepEqual(cues, [1, 2, 3, 4, 5]);
+  assert.equal(h.reports[0].sinceAck, 210);
+});
+
+test("cancelled or failed red draws do not beep", async () => {
+  const cues: number[] = [];
+  const h = rig(undefined, (count) => { cues.push(count); });
+  await h.flush(); h.delay(); await h.start(); h.back(); await h.complete();
+  assert.deepEqual(cues, []);
+  h.fail(); await h.start();
+  assert.deepEqual(cues, []);
 });

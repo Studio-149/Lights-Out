@@ -41,23 +41,22 @@ function elements(frame: Frame): Elements {
 }
 
 let unbind: () => void;
-const game: ReturnType<typeof createGame> = createGame({
+const game = createGame({
   now: () => Date.now(),
   random: () => Math.random(),
   later: (fn, ms) => setTimeout(fn, ms),
   cancel: (id) => clearTimeout(id),
   draw: async (frame) => {
     await device.DisplayDraw({ application_name: manifest.id, priority: 50, elements: elements(frame) });
-    // Play once when the first lamp appears. The last-lamp hold, blank frame and reaction window are silent.
-    if (frame.kind === "lamps" && frame.count === 1 && game.state() === "lighting") {
-      void fetch("http://localhost/api/audio/play", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ application_name: manifest.id, path: "sounds/grid-ready.snd" }),
-      }).then((response) => {
-        if (!response.ok) console.log("lights-out cue unavailable: " + response.status);
-      }, () => {});
-    }
+  },
+  lightCue: () => {
+    void fetch("http://localhost/api/audio/play", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ application_name: manifest.id, path: "sounds/grid-pip.snd" }),
+    }).then((response) => {
+      if (!response.ok) console.log("lights-out cue unavailable: " + response.status);
+    }, () => {});
   },
   report: (timing) => console.log("lights-out " + JSON.stringify(timing)),
   scores: {

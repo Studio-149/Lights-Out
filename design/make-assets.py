@@ -62,19 +62,14 @@ logo = """<svg xmlns="http://www.w3.org/2000/svg" width="640" height="180" viewB
 (root / "design/lights-out.svg").write_text(logo, encoding="utf-8")
 
 # BUSY firmware 1.5.1 uses raw mono PCM signed 16-bit little-endian at 44.1 kHz.
-# Two short swept tones suggest a race buzzer; no recording, clipping or tail at lights-out.
+# One original, dry pip. The same tone is deliberately repeated five times.
 rate = 44100
 buf = bytearray()
-phase = 0.0
-for i in range(round(0.145 * rate)):
+duration = 0.095
+for i in range(round(duration * rate)):
     t = i / rate
-    seg = t if t < 0.057 else t - 0.072
-    value = 0.0
-    length = 0.057 if t < 0.057 else 0.073
-    if 0 <= seg < length:
-        f = (540 if t < 0.057 else 760) + 620 * seg
-        phase += math.tau * f / rate
-        env = min(1.0, seg / 0.005, (length - seg) / 0.019)
-        value = env * (0.25 * math.sin(phase) + 0.055 * math.sin(phase * 2))
+    phi = math.tau * (880 * t - 60 * t * t)
+    env = min(1.0, t / 0.003, (duration - t) / 0.018)
+    value = env * (0.32 * math.sin(phi) + 0.045 * math.sin(2 * phi))
     buf.extend(struct.pack("<h", round(value * 32767)))
-(root / "src/sounds/grid-ready.snd").write_bytes(buf)
+(root / "src/sounds/grid-pip.snd").write_bytes(buf)

@@ -28,3 +28,8 @@
 - The cue uses the device's current volume, plays only on the first lamp and ends well before the final hold. Lights-out remains black and silent. The reaction state machine is unchanged.
 
 - Official stock 1.5.1 emulator: the Apps response referenced the custom icon, an existing 0.2.0 best survived the update, audio playback was logged once at the first lamp in each of two rounds, and the final all-black frame remained intact. See [final run log](emulator/lights-out-v030-log.json). Physical audio loudness and timing are separate checks.
+
+## Lights Out 0.4.0
+
+- Replaced the first-light buzzer with one original 95 ms pip per acknowledged red lamp. Audio is optional and non-blocking. Cancelled or failed frames cannot queue a pip; there is no sixth cue at lights-out.
+- Ten tests, typecheck and package build passed. Stock 1.5.1 emulator verified five audio plays spaced about one second apart, a true black reaction frame, no audio at blackout, a scored reaction, and preservation of the 0.3.0 best. See [final run log](emulator/lights-out-v040-log.json).
