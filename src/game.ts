@@ -1,6 +1,9 @@
+import { createMatch, seriesMedian, SERIES_LENGTH } from "./match.ts";
+
 export type Stage = "ready" | "awaiting-release" | "lighting" | "hold" | "extinguishing" | "reacting" | "result" | "closed";
 export type Frame =
   | { kind: "ready"; best: number | null; challenge?: true }
+  | { kind: "turn"; player: 1 | 2; attempt: number }
   | { kind: "lamps"; count: number }
   | { kind: "black" }
   | { kind: "result"; text: string; caption: string; record: boolean };
@@ -21,7 +24,7 @@ type Ports = {
   report(value: Timing): void;
   exit(): void;
   lightCue?(count: number): void;
-  mode?: "quick" | "five";
+  mode?: "quick" | "five" | "versus";
   scores?: { load(): string | null; save(best: string): void };
 };
 type Work = { frame: Frame; token: number; onStart?: () => void; onAck?: () => void };
@@ -30,7 +33,6 @@ export const LIGHT_MS = 1000;
 export const TIMEOUT_MS = 5000;
 const MAX_DRAW_MS = 1000;
 const MAX_TIMER_SLIP_MS = 500;
-const SERIES_LENGTH = 5;
 
 function readBest(p: Ports): number | null {
   try {
@@ -42,11 +44,13 @@ function readBest(p: Ports): number | null {
 }
 
 export function createGame(p: Ports) {
-  let best = readBest(p);
+  const match = p.mode === "versus" ? createMatch() : null;
+  let best = match ? null : readBest(p);
   const challenge = p.mode === "five";
   const attempts: (number | null)[] = [];
 
   function readyFrame(): Frame {
+    if (match) return { kind: "turn", ...match.turn() };
     return challenge ? { kind: "ready", best, challenge: true } : { kind: "ready", best };
   }
 
@@ -84,16 +88,29 @@ export function createGame(p: Ports) {
     });
     const valid = outcome === "reaction" && elapsed !== undefined;
     const text = valid ? "~" + elapsed + " ms" : outcome === "jump" ? "JUMP START" : outcome === "timeout" ? "TOO LATE" : "RETRY";
+    if (match) {
+      if (outcome !== "retry") match.add(valid ? elapsed : null);
+      const summary = match.summary();
+      if (summary) {
+        const { one, two, winner, noScore } = summary;
+        draw({ kind: "result", text: noScore ? "NO SCORE" : winner === null ? "DRAW" : "P" + winner + " WINS",
+          caption: noScore ? "START REMATCH" : (one ?? "DNF") + " VS " + (two ?? "DNF") + " MS",
+          record: false });
+      } else {
+        const { player, attempt } = match.turn();
+        draw({ kind: "result", text, caption: "P" + player + " " + attempt + "/5  START", record: false });
+      }
+      return;
+    }
     if (challenge) {
       // Equipment/clock retries are no one's fault; jumps and timeouts are not discarded.
       if (outcome !== "retry") attempts.push(valid ? elapsed : null);
       if (attempts.length === SERIES_LENGTH) {
-        const times = attempts.filter((ms): ms is number => ms !== null);
-        const clean = times.length === SERIES_LENGTH;
-        const median = clean ? times.sort((a, b) => a - b)[2] : null;
+        const median = seriesMedian(attempts);
+        const clean = median !== null;
         const record = median !== null && recordIfBetter(median);
         draw({ kind: "result", text: median === null ? "NO SCORE" : "~" + median + " ms",
-          caption: clean ? (record ? "MEDIAN PB! START" : "MEDIAN  START") : (SERIES_LENGTH - times.length) + " FOUL  START",
+          caption: clean ? (record ? "MEDIAN PB! START" : "MEDIAN  START") : attempts.filter((ms) => ms === null).length + " FOUL  START",
           record });
         return;
       }
@@ -179,7 +196,7 @@ export function createGame(p: Ports) {
       invalidate();
       stage = wasReady ? "closed" : "ready";
       if (wasReady) { if (!drawing) p.exit(); }
-      else { attempts.length = 0; draw(readyFrame()); }
+      else { attempts.length = 0; match?.reset(false); draw(readyFrame()); }
       return;
     }
     if (key !== "start") return;
@@ -194,6 +211,13 @@ export function createGame(p: Ports) {
     down = true;
     if (stage === "ready" || stage === "result") {
       invalidate();
+      // A rematch explicitly shows the new starting player; this press cannot start their attempt.
+      if (match?.summary()) {
+        match.reset(true);
+        stage = "ready";
+        draw(readyFrame());
+        return;
+      }
       if (attempts.length === SERIES_LENGTH) attempts.length = 0;
       request = ack = press = null;
       stage = "awaiting-release";

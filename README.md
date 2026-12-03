@@ -14,6 +14,10 @@ From the Bar’s **Lights Out → Start**, the game opens on **Quick Run**. Pres
 
 Quick Run is still the default. On the Bar, turn the wheel on the main menu to **Five Runs**, then select it. Score five clean starts and the middle time is your result. Jump starts and timeouts count as attempts and make that series ineligible for a record. A technical RETRY does not consume an attempt. Back abandons the current series. Five Runs keeps its own best.
 
+## Local Versus
+
+Choose **Versus** under the app’s **Start** menu. Two people share one Bar. The screen says whose turn it is; each gets five starts, alternating. Lower median of five clean starts wins. A false start or timeout counts and marks that player DNF; a technical retry keeps the same turn. Equal times draw. Press **Start** after the final result to prepare a rematch with the other player first. Neither solo best changes.
+
 ## Playable prototype
 
 The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. For quiet play, choose **Setup** instead of **Start** on the Bar’s Lights Out app card. **Start-light sound** lives there only and does not change the Bar’s main volume.

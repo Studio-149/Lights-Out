@@ -23,7 +23,7 @@ function elements(frame: Frame | MenuFrame): Elements {
   }
   // The draw service retains elements by ID; explicitly hide the other page's elements.
   const warning = frame.kind === "result" && (frame.text === "JUMP START" || frame.text === "TOO LATE" || frame.text === "NO SCORE");
-  const accent = grid ? clear : frame.kind !== "result" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
+  const accent = grid ? clear : frame.kind === "turn" && frame.player === 2 ? "#79ABFFFF" : frame.kind !== "result" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
   const subdued = grid ? clear : "#444856FF";
   result.push(
     rectangle("rail", 0, 2, 1, 12, accent, 1),
@@ -32,8 +32,8 @@ function elements(frame: Frame | MenuFrame): Elements {
     rectangle("curb3", 70, 8, 2, 2, accent, 1),
     rectangle("curb4", 69, 11, 3, 1, subdued, 1),
   );
-  const title = grid ? " " : frame.kind === "ready" ? (frame.challenge ? "FIVE RUNS" : "LIGHTS OUT") : frame.text === "JUMP START" ? "TOO SOON" : frame.text.toUpperCase();
-  const sub = grid ? " " : frame.kind === "ready" ? (frame.best === null ? "PRESS START" : "BEST ~" + frame.best + "  START") : frame.caption;
+  const title = grid ? " " : frame.kind === "turn" ? "PLAYER " + frame.player : frame.kind === "ready" ? (frame.challenge ? "FIVE RUNS" : "LIGHTS OUT") : frame.text === "JUMP START" ? "TOO SOON" : frame.text.toUpperCase();
+  const sub = grid ? " " : frame.kind === "turn" ? frame.attempt + "/5  START" : frame.kind === "ready" ? (frame.best === null ? "PRESS START" : "BEST ~" + frame.best + "  START") : frame.caption;
   result.push(
     { type: "text", id: "title", text: title, font: "bold", color: "#F4F5F9FF", align: "top_mid", x: 34, y: 1, z_index: 2 },
     { type: "text", id: "subtitle", text: sub, font: "tiny", color: frame.kind === "result" && frame.record ? accent : "#B9BEC8FF", align: "top_mid", x: 34, y: 10, z_index: 2 },
@@ -84,7 +84,7 @@ function startGame(mode: PlayMode, immediate: boolean) {
       }, () => {});
     },
     report: (timing) => console.log("lights-out " + JSON.stringify(timing)),
-    scores: {
+    scores: mode === "versus" ? undefined : {
       load: () => localStorage.getItem(recordKey),
       save: (best) => localStorage.setItem(recordKey, best),
     },

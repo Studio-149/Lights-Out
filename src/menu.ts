@@ -1,4 +1,4 @@
-export type PlayMode = "quick" | "five";
+export type PlayMode = "quick" | "five" | "versus";
 export type MenuFrame = { kind: "menu"; text: string; caption: string };
 type MenuPorts = {
   draw(frame: MenuFrame): void;
@@ -6,12 +6,15 @@ type MenuPorts = {
   exit(): void;
 };
 
+const ids = ["quick", "five", "versus"] as const;
+const labels = ["QUICK RUN", "FIVE RUNS", "VERSUS"];
+
 export function createMenu(p: MenuPorts) {
   let index = 0;
   let page: "menu" | "playing" | "closed" = "menu";
 
   function paint() {
-    p.draw({ kind: "menu", text: index === 0 ? "QUICK RUN" : "FIVE RUNS", caption: (index + 1) + "/2  OK SELECT" });
+    p.draw({ kind: "menu", text: labels[index], caption: (index + 1) + "/3  OK SELECT" });
   }
 
   function input(key: string, action: string) {
@@ -20,14 +23,14 @@ export function createMenu(p: MenuPorts) {
       page = "closed"; p.exit(); return;
     }
     if (key === "encoder" && (action === "clockwise" || action === "counterclockwise")) {
-      index = 1 - index;
+      index = (index + (action === "clockwise" ? 1 : ids.length - 1)) % ids.length;
       paint();
       return;
     }
     const start = key === "start" && action === "press";
     if (!start && !(key === "ok" && action === "short")) return;
     page = "playing";
-    p.start(index === 0 ? "quick" : "five", start);
+    p.start(ids[index], start && ids[index] !== "versus");
   }
 
   paint();

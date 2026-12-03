@@ -16,14 +16,22 @@ test("quick run is one Start; wheel selects Five Runs; Back leaves the menu", ()
   m.input("back","short");m.input("back","short");assert.equal(exits,1);
 });
 
-test("play picker has exactly two entries and does not duplicate firmware Setup", () => {
+test("play picker includes three modes and does not duplicate firmware Setup", () => {
   const frames: MenuFrame[] = [];
   const m = createMenu({draw:(f)=>frames.push(f),start:()=>{},exit:()=>{}});
   m.input("encoder","clockwise");
   m.input("encoder","clockwise");
   m.input("encoder","counterclockwise");
   assert.deepEqual(frames.map(f=>[f.text,f.caption]),[
-    ["QUICK RUN","1/2  OK SELECT"],["FIVE RUNS","2/2  OK SELECT"],
-    ["QUICK RUN","1/2  OK SELECT"],["FIVE RUNS","2/2  OK SELECT"],
+    ["QUICK RUN","1/3  OK SELECT"],["FIVE RUNS","2/3  OK SELECT"],
+    ["VERSUS","3/3  OK SELECT"],["FIVE RUNS","2/3  OK SELECT"],
   ]);
+});
+
+test("Start on Versus opens the player handoff before arming", () => {
+  const starts: unknown[][] = [];
+  const m = createMenu({draw:()=>{},start:(...args)=>starts.push(args),exit:()=>{}});
+  m.input("encoder","counterclockwise");
+  m.input("start","press");
+  assert.deepEqual(starts,[["versus",false]]);
 });

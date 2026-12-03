@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createGame, type Frame, type Timing } from "../src/game.ts";
 
-function rig(scores?: { load(): string | null; save(best: string): void }, lightCue?: (count: number) => void, mode?: "quick" | "five") {
+function rig(scores?: { load(): string | null; save(best: string): void }, lightCue?: (count: number) => void, mode?: "quick" | "five" | "versus") {
   let now = 10000, id = 0, exited = 0;
   let delay = false, fail = false;
   let complete: (() => void) | undefined;
@@ -191,4 +191,38 @@ test("jumps and timeouts count as fouls; technical retries do not consume a chal
   assert.deepEqual(h.frames.at(-1),{kind:"result",text:"NO SCORE",caption:"2 FOUL  START",record:false});
   h.back();await h.flush();
   assert.deepEqual(h.frames.at(-1),{kind:"ready",best:null,challenge:true});
+});
+
+test("Versus alternates players, shows median winner, swaps rematch order and never uses solo records", async () => {
+  const h = rig({load:()=>{assert.fail("read solo best");},save:()=>{assert.fail("wrote solo best");}}, undefined, "versus");
+  await h.flush();
+  assert.deepEqual(h.frames.at(-1),{kind:"turn",player:1,attempt:1});
+  for (const [i,ms] of [310,230,200,210,280,190,220,210,190,230].entries()) {
+    await h.start();await h.elapsed(5000+ms);h.button("press");h.button("release");await h.flush();
+    if(i===0)assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P2 1/5  START");
+    if(i===7)assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P1 5/5  START");
+  }
+  assert.deepEqual(h.frames.at(-1),{kind:"result",text:"P2 WINS",caption:"220 VS 210 MS",record:false});
+  await h.start();
+  assert.deepEqual(h.frames.at(-1),{kind:"turn",player:2,attempt:1});
+  assert.equal(h.g.state(),"ready");
+  await h.start();await h.runLateTimer(2000);
+  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P2 1/5  START");
+  await h.start();h.button("press");h.button("release");await h.flush();
+  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"P1 1/5  START");
+});
+
+test("Versus reports a draw, one DNF, or no score without making up a winner", async () => {
+  for (const [p1,p2,expected,caption] of [
+    [200,200,"DRAW","200 VS 200 MS"], [null,210,"P2 WINS","DNF VS 210 MS"], [null,null,"NO SCORE","START REMATCH"],
+  ] as const) {
+    const h=rig(undefined,undefined,"versus");
+    for(let i=0;i<10;i++){
+      await h.start();
+      const ms=i%2===0?p1:p2;
+      if(ms!==null)await h.elapsed(5000+ms);
+      h.button("press");h.button("release");await h.flush();
+    }
+    assert.deepEqual(h.frames.at(-1),{kind:"result",text:expected,caption,record:false});
+  }
 });

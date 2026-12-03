@@ -54,3 +54,8 @@
 
 - Stock launcher **Setup** is again the only home for game sound. Stock launcher **Start** opens the two-entry play picker; no duplicate Setup. Quick Run still starts immediately with Start.
 - Fourteen tests, typecheck and package build passed. Walked both routes with the stock 1.5.1 emulator buttons, saw Start-light sound under native Setup, verified only Quick Run and Five Runs under Start, and verified direct Start, existing mute, and both records. See [launcher](emulator/lights-out-v090-launcher-front@4x.png), [native Setup](emulator/lights-out-v090-setup-back@4x.png), and [play picker](emulator/lights-out-v090-quick-front@4x.png).
+
+## Lights Out 0.10.0
+
+- Local Versus under the existing Start menu, with five turns per player and a median winner. Native Setup remains the sole sound control. Versus does not read or write solo records.
+- Seventeen tests, typecheck, and package build passed. Stock 1.5.1 emulator ran all ten turns: Player 1 fouled, Player 2 completed five starts and won, and the rematch showed Player 2 first. Both pre-existing records were unchanged. See [final run log](emulator/lights-out-v0100-log.json) and [winner](emulator/lights-out-v0100-winner-front@4x.png).
