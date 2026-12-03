@@ -34,7 +34,8 @@
 - Replaced the first-light buzzer with one original 95 ms pip per acknowledged red lamp. Audio is optional and non-blocking. Cancelled or failed frames cannot queue a pip; there is no sixth cue at lights-out.
 - Ten tests, typecheck and package build passed. Stock 1.5.1 emulator verified five audio plays spaced about one second apart, a true black reaction frame, no audio at blackout, a scored reaction, and preservation of the 0.3.0 best. See [final run log](emulator/lights-out-v040-log.json).
 
-## Lights Out 0.5.0
+## Lights Out 0.6.0
 
-- Click OK between rounds to toggle only the app's start-light sound. The title or result confirms the state; the preference is stored independently of the personal best. OK is ignored during an attempt.
-- Eleven automated tests, typecheck and package build passed. Stock 1.5.1 emulator: muted after relaunch, zero audio cues during the muted round, ignored an in-round OK press, re-enabled five pips, silent blackout, and unchanged personal best. See [final run log](emulator/lights-out-v050-log.json).
+- Moved game audio into native app Settings, with no control or indicator on the play screens. One boolean, enabled by default, read at app startup. Changing it does not change the device volume.
+- Ten tests, typecheck and package build passed. On the official stock 1.5.1 emulator the setting muted and restored the five pips after reopening; wheel presses changed neither display nor preference; the black frame and personal best were preserved. See [final run log](emulator/lights-out-v060-log.json).
+- This supersedes the briefly developed 0.5.0 wheel toggle, which was not installed on the physical Bar.

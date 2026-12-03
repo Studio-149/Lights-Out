@@ -32,13 +32,19 @@ function elements(frame: Frame): Elements {
     rectangle("curb4", 69, 11, 3, 1, subdued, 1),
   );
   const title = grid ? " " : frame.kind === "ready" ? "LIGHTS OUT" : frame.text === "JUMP START" ? "TOO SOON" : frame.text.toUpperCase();
-  const sub = grid ? " " : frame.kind === "ready" ? (frame.sound ?? (frame.best === null ? "PRESS START" : "BEST ~" + frame.best + "  START")) : frame.caption;
+  const sub = grid ? " " : frame.kind === "ready" ? (frame.best === null ? "PRESS START" : "BEST ~" + frame.best + "  START") : frame.caption;
   result.push(
     { type: "text", id: "title", text: title, font: "bold", color: "#F4F5F9FF", align: "top_mid", x: 34, y: 1, z_index: 2 },
     { type: "text", id: "subtitle", text: sub, font: "tiny", color: frame.kind === "result" && frame.record ? accent : "#B9BEC8FF", align: "top_mid", x: 34, y: 10, z_index: 2 },
   );
   return result;
 }
+
+// Do not beep until the app's own startup setting is known.
+let cuesEnabled = false;
+void device.AppsSettingsGet({ app_id: manifest.id }).then((settings) => {
+  cuesEnabled = settings.values?.start_sound !== false;
+}, () => { cuesEnabled = true; });
 
 let unbind: () => void;
 const game = createGame({
@@ -50,6 +56,7 @@ const game = createGame({
     await device.DisplayDraw({ application_name: manifest.id, priority: 50, elements: elements(frame) });
   },
   lightCue: () => {
+    if (!cuesEnabled) return;
     void fetch("http://localhost/api/audio/play", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -59,10 +66,6 @@ const game = createGame({
     }, () => {});
   },
   report: (timing) => console.log("lights-out " + JSON.stringify(timing)),
-  audio: {
-    load: () => localStorage.getItem("audio-v1"),
-    save: (value) => localStorage.setItem("audio-v1", value),
-  },
   scores: {
     load: () => localStorage.getItem("best-approx-ms-v1"),
     save: (best) => localStorage.setItem("best-approx-ms-v1", best),

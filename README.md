@@ -12,7 +12,7 @@ Press and release **Start** to begin. Five red lights come on. Each red light pl
 
 ## Playable prototype
 
-The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. Click the wheel (OK) on the title or result screen to mute or unmute just the game. Your sound setting is saved.
+The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. For quiet play, open the BUSY Bar web interface, choose **Apps → Lights Out → Settings**, turn off **Start-light sound**, and reopen the game. This does not change the Bar’s main volume.
 
 - [Validation and physical test checklist](docs/VALIDATION.md)
 - [App brief](docs/APP-BRIEF.md) and [original first development task](docs/FIRST-TASK.md)
