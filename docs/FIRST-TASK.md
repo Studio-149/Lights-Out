@@ -1,4 +1,6 @@
-# First development task — Lights Out
+# Historical first development task — Lights Out
+
+**Completed prototype task; retained for history.** Lights Out is now at 0.13.0 with Quick Run, Five Runs, persistent solo records and local Versus. Do not rerun this prompt as a fresh scaffold or treat its M0-only exclusions as current scope. Use [README](../README.md), [the current brief](APP-BRIEF.md), [validation](VALIDATION.md) and [readiness review](READINESS.md) for the next task.
 
 Use this task in the **Studio-149/Lights-Out** repository after its current instructions and files are available to the development environment. The app must remain buildable without access to the private Lab.
 

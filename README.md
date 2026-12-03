@@ -23,6 +23,7 @@ Choose **Versus** under the app’s **Start** menu. Two people share one Bar. A 
 The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. For quiet play, choose **Setup** instead of **Start** on the Bar’s Lights Out app card. **Start-light sound** lives there only and does not change the Bar’s main volume.
 
 - [Validation and physical test checklist](docs/VALIDATION.md)
+- [Implementation and official-rules readiness review](docs/READINESS.md)
 - [App brief](docs/APP-BRIEF.md) and [original first development task](docs/FIRST-TASK.md)
 - [Current BUSY agent guidance](https://go.busy.app/agents)
 

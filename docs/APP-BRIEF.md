@@ -4,7 +4,7 @@ Updated **3 December 2026 (Europe/Berlin)**.
 
 ## Decision and identity
 
-Berkay proposed a five-red-light reaction game inspired by a race start, then approved moving it into naming and development preparation. Berkay created the public repository as Five Red, then chose the final name **Lights Out** after playing the prototype. This brief is the implementation starting point; detailed gameplay defaults below may change after the prototype.
+Berkay proposed a five-red-light reaction game inspired by a race start, then approved moving it into naming and development preparation. Berkay created the public repository as Five Red, then chose the final name **Lights Out** after playing the prototype. This brief describes the implemented 0.13.0 baseline and its remaining validation limits. The original M0 prompt is retained as history, not the next implementation instruction.
 
 | Item | Direction |
 | --- | --- |
@@ -13,9 +13,9 @@ Berkay proposed a five-red-light reaction game inspired by a race start, then ap
 | Creator | Studio 149 |
 | Tagline | Hold your nerve. Beat your best. |
 | Description | An offline race-start reaction game for BUSY Bar. Five red lights. Wait for lights out. Hit Start. |
-| Intended manifest ID | `dev.studio149.lightsout` |
+| Manifest ID | `dev.studio149.lightsout` |
 | Platform | Native BUSY Bar JavaScript app on stock firmware |
-| First milestone | Small practice/timing prototype, followed by physical validation |
+| Current baseline | Playable 0.13.0; catalog packet prepared; physical reaction latency remains uncalibrated |
 
 The identity uses our own name and assets. The game takes its central interaction from race starts; it does not need official series branding, race data, accounts or a backend.
 
@@ -23,42 +23,43 @@ The identity uses our own name and assets. The game takes its central interactio
 
 The appeal is anticipation and a quick retry: five lights build tension, the final wait is unpredictable, and a physical button makes the response satisfying. A player should understand the game immediately and be able to hand the Bar to a friend.
 
-Proposed sequence:
+Current sequence:
 
 1. In Ready, press Start and release it to arm an attempt.
-2. Illuminate five red lamps in sequence. Begin with approximately one second between lamps; keep this configurable in code while testing.
-3. Keep all five lit for a randomized hold. A proposed initial range is one to four seconds, not a claim about official racing rules.
+2. Illuminate five red lamps in sequence, approximately one second apart. An optional original 95 ms pip accompanies each acknowledged lamp at the Bar's current volume.
+3. Keep all five lit for a randomized one-to-four-second hold. This is our gameplay interval, not a claim about official racing rules.
 4. Extinguish all five together in one display update.
 5. Capture the first Start `press` and show the approximate reaction time.
-6. A clear early press produces **Jump start**. Start begins the next attempt after its release.
+6. A clear early press produces the **Too soon** result. In solo modes, release and tap Start for another attempt. Versus first shows the next player's full-screen card and requires a separate press/release to arm it.
 
-Use the 72×16 front for the lights and a large result with its unit. Keep margins, strong contrast and at most two lines. Begin the prototype with the default rear mirroring; add a custom 160×80 rear summary only when round count, best and instructions justify it. Freeze both screens during measurement except for the single lights-out update.
+Use the 72×16 front for the lights and a large result with its unit. Keep margins, strong contrast and at most two lines. The current app uses firmware rear mirroring. Freeze drawing during measurement except for the single lights-out update.
 
 Lights-out must remain an owned black canvas element or bitmap. Do not delete all drawing elements and inadvertently show the firmware's Loading fallback. Do not add a beep or new text at lights-out: the intended stimulus is the lights disappearing.
 
-## First-release scope
+## Implemented release scope
 
 | Feature | Behavior |
 | --- | --- |
-| Practice | Unlimited independent attempts with a quick retry. |
-| Five-attempt challenge | Exactly five player attempts, then a summary. False starts and timeouts consume an attempt; technical retries do not. |
-| Results | Individual accepted reaction times, best, median of valid times, valid-attempt count, false-start count and timeout count. Use `—` when no valid times exist. |
-| Personal best | Save only accepted single-attempt scores locally, after measurement. Separate records if the timing algorithm changes. |
+| Quick Run | Unlimited independent attempts with a quick retry and a saved best. Default menu selection. |
+| Five Runs | Exactly five attempts. All five must be valid to produce a median and qualify for its separate record. A jump or timeout consumes an attempt and makes the series show No score with its foul count. Technical retries do not consume an attempt. |
+| Versus | Two players alternate three attempts each. Lower median wins; equal medians draw. A foul contributes 5000 ms, while a technical retry keeps the same turn. Rematches reverse who starts. Full-screen player cards precede each turn. |
+| Personal best | Quick Run and Five Runs use separate local records. Versus does not load or change them. Save after measurement; keep record formats distinct if the timing algorithm changes. |
+| Native Setup | Optional start-light sound and optional local player names. Settings are read on app launch; no duplicate setup menu inside the game. |
 | Offline operation | Gameplay, random hold and score storage work without external connectivity. |
 | Clear controls | One main action on Start. Wheel/OK select a mode only when outside an active attempt. |
 
-A session summary must show how many results were valid. A single lucky valid attempt with four false starts must not look like a consistently excellent session. Do not add a composite session leaderboard in v1.
+A single lucky valid attempt with four false starts cannot become a Five Runs record. The original proposal to calculate a median from only the valid subset has been superseded by the five-clean-attempt rule. Versus deliberately uses a different foul-penalty rule, described in [VERSUS.md](VERSUS.md).
 
-Named player profiles, online rankings, tournaments, achievements, a racing simulation and extra minigames are later possibilities. The timing prototype does not need those features, custom animation assets or a settings screen.
+Online rankings, player accounts, tournaments, achievements, a racing simulation and extra minigames remain outside the current release. Local display names are already supported; they are not online profiles.
 
 ## Controls and round lifecycle
 
 | Control | Ready/results | During an attempt |
 | --- | --- | --- |
-| Start | Start/retry, followed by release before countdown | First `press` is the reaction or early press |
-| Wheel | Select Practice or Challenge when available | Ignore movement |
-| OK | Confirm mode when available | No secondary gameplay action |
-| Short Back | Return to menu; exit from the top level | Cancel the attempt and return to menu |
+| Start | Start/retry, followed by release before countdown; Versus results first reveal the next player | First `press` is the reaction or early press |
+| Wheel | Select Quick Run, Five Runs or Versus on the play menu | Ignore movement |
+| OK | Confirm the selected menu mode | No secondary gameplay action |
+| Short Back | From Ready return to the play menu; from the play menu exit | Cancel the attempt/series/match and return to its Ready/player card |
 | Long Back | Firmware-reserved force quit | Firmware-reserved force quit |
 
 Do not pause and resume an armed countdown. Returning after a pause would compromise the intended anticipation; cancellation starts a fresh attempt instead.
@@ -70,10 +71,10 @@ Use an explicit state model:
 - Handle Start with `press`/`release`, not `short`. Ignore its `long` and `repeat` events. The arming press and its trailing events must never count as a reaction or second retry.
 - During `lighting` and `hold`, an observed Start press is a false start.
 - During `extinguishing`, while the draw request is pending, an observed Start press is an unscored **Retry**. This handles visible software ambiguity; it cannot detect every physical near-boundary press.
-- During `reacting`, only the first Start press is eligible. A proposed five-second timeout ends an unanswered attempt; confirm that duration during playtesting.
+- During `reacting`, only the first Start press is eligible. A five-second timeout ends an unanswered attempt.
 - Draw failure, invalid elapsed values or detectable clock discontinuity invalidate the attempt without a personal best. Explain a technical retry briefly.
 - Back, retry and exit invalidate the round token and timers. An old draw completion must not relight lamps, advance a cancelled round or save a score. If a stale draw already reached the display, restore the current screen in the serialized draw queue.
-- Save results once, after the attempt. A restarted app returns to Ready; it does not resume a partly timed attempt.
+- Save results once, after the attempt. A restarted app opens the play menu on Quick Run; it does not resume a partly timed attempt.
 
 ## Timing evidence and limits
 
@@ -88,35 +89,35 @@ The source investigation concerns stock firmware **1.5.1**, commit `2847aa037360
 
 The input and display queues can move a physical press across the software boundary even after the explicit draw-pending retry rule. This is a casual local reaction game; physical testing must establish whether that uncertainty is acceptable in play.
 
-For the prototype, record three timestamps: lights-out request start, draw acknowledgement, and first reaction-handler entry. Record both candidate elapsed intervals in diagnostics after the attempt. Choose a consistent reference and display rounding only after reviewing the observations. Rounding to 10 ms is a candidate, not a way to create accuracy or remove variable latency.
+The current implementation records lights-out request start, draw acknowledgement and reaction-handler entry, then reports both elapsed intervals after the attempt. Its provisional displayed score is elapsed time from draw acknowledgement, rounded to the nearest 10 ms, with a 10 ms minimum display value. Rounding does not create accuracy or remove variable latency. A revised timing convention must be tested and must not silently mix incompatible saved records.
 
-Keep one draw request in flight. During the final hold/reaction period, avoid animation, extra rear-screen updates, audio, localStorage writes, network calls and diagnostic-output bursts. A continuously redrawn stopwatch is unnecessary.
+Keep one draw request in flight. After the fifth lamp's short optional pip, keep the final hold/reaction period free of animation, extra rear-screen updates, further audio, localStorage writes, external requests and diagnostic-output bursts. Lights-out is silent. A continuously redrawn stopwatch is unnecessary.
 
 ## Development milestones
 
 ### M0 — playable timing probe
 
-**Status:** Implemented and exercised on the official 1.5.1 emulator. See [M0 validation](VALIDATION.md) for the tests, provisional display convention, and remaining physical-device check.
+**Status:** Implemented; this is historical scope. See [validation](VALIDATION.md) for the subsequent versions and [readiness review](READINESS.md) for the current audit.
 
-Build only Ready, the five lights, randomized hold, reaction capture, false start, timeout and retry. Include unobtrusive timing diagnostics captured in memory and emitted after the attempt. Use the official emulator to verify state behavior and prepare a package for the physical Bar.
+The original milestone covered Ready, five lights, randomized hold, reaction capture, false start, timeout and retry, with diagnostics emitted after the attempt. It has been completed and extended; do not strip the existing application back to M0.
 
 Verify held/early/double presses, Back in every phase, ignored trailing events, transition presses, timeout, draw failure, stale callbacks and invalid time differences. These are meaningful state tests; avoid expanding a test suite around trivial rendering details.
 
-Physical check: play roughly 20–30 rounds on the actual 1.5.1 Bar and film the lights and button together at 120/240 fps if available. Compare the reported intervals with visible behavior, including ordinary background activity. This is a practical latency/jitter check, not scientific calibration. Record the observed limits and the chosen timing convention. Emulator success alone does not pass this milestone's physical check.
+Physical quality check: play roughly 20–30 rounds on the actual Bar and film the lights and button together at 120/240 fps if available. Compare reported intervals with visible behavior, including ordinary background activity, and record the firmware. This checks practical latency/jitter, not scientific calibration. It remains separate from official catalog eligibility, which accepts testing in the official emulator.
 
 ### M1 — complete first release
 
-After the timing is acceptable, add the five-attempt challenge, compact saved scores, final front/rear layouts, both app icons and small result feedback. Keep the lights-out cue visual and the critical timing window quiet.
+**Status:** Quick Run, Five Runs, saved records, original icons/sound and local Versus are implemented in 0.13.0. Preserve these features. Physical timing remains described as approximate rather than calibrated.
 
 ### M2 — packaging and submission preparation
 
-Verify a clean independent install and build from a supported committed lockfile. Add the chosen open-source license, actual controls, accurately attributed assets/AI assistance, real native screenshots and separate emulator/hardware test notes. Reread current catalog and contest requirements; preparation is separate from making a submission.
+**Status:** MIT license, lockfile, native screenshots and an exact-source submission packet are present. Follow [SUBMISSION.md](SUBMISSION.md) and [READINESS.md](READINESS.md). The catalog's own build/checks and moderator review still happen after a PR is opened; a prepared packet is not an entry or approval.
 
 ## Build and environment
 
-Use the official scaffolder and BUSY tooling according to current guidance. The repository owns its manifest, package.json, lockfile, source and required assets. The catalog build must not fetch private Lab content. Keep emulator state, secrets and dependencies out of source control.
+Scaffolding is complete. Use the existing official BUSY tooling, manifest, package.json, lockfile, source and checked-in assets. The catalog build must not fetch private Lab content or depend on an asset-generation script. Keep emulator state, secrets and dependencies out of source control.
 
-The shared Lab currently pins emulator commit `ffd689bb3b29736062d025dbd169bf7d20b8ebd5`, firmware 1.4.1 and API 27.15.0. That is a historical verified baseline, not proof of parity with the physical 1.5.1 device. Review a suitable official emulator revision for Lights Out, record it separately, and leave the Lab's pins unchanged unless an update is independently reviewed. Choose the manifest API minimum from the endpoints actually used.
+Lights Out's recorded official emulator is release 0.1.0-beta.8 at `dc97750700d5a8921d7b34a598b786bbd9381139`, using firmware 1.5.1 / API 27.16.0. The manifest API floor remains 27.15.0; earlier-firmware compatibility is not established by that field alone. The shared Lab's separate 1.4.1 baseline is unchanged. Review toolchain or compatibility changes deliberately.
 
 ## Discovery and references
 
