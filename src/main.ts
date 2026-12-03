@@ -2,6 +2,7 @@ import { device } from "@shared/device";
 import manifest from "./appmeta/manifest.json";
 import { createGame, type Frame } from "./game";
 import { createMenu, type MenuFrame, type PlayMode } from "./menu";
+import { VERSUS_LENGTH } from "./match.ts";
 
 type Elements = Parameters<typeof device.DisplayDraw>[0]["elements"];
 function rectangle(id: string, x: number, y: number, width: number, height: number, color: string, z: number, radius = 0): Elements[number] {
@@ -33,7 +34,7 @@ function elements(frame: Frame | MenuFrame): Elements {
     rectangle("curb4", 69, 11, 3, 1, subdued, 1),
   );
   const title = grid ? " " : frame.kind === "turn" ? "PLAYER " + frame.player : frame.kind === "ready" ? (frame.challenge ? "FIVE RUNS" : "LIGHTS OUT") : frame.text === "JUMP START" ? "TOO SOON" : frame.text.toUpperCase();
-  const sub = grid ? " " : frame.kind === "turn" ? frame.attempt + "/5  START" : frame.kind === "ready" ? (frame.best === null ? "PRESS START" : "BEST ~" + frame.best + "  START") : frame.caption;
+  const sub = grid ? " " : frame.kind === "turn" ? frame.attempt + "/" + VERSUS_LENGTH + "  START" : frame.kind === "ready" ? (frame.best === null ? "PRESS START" : "BEST ~" + frame.best + "  START") : frame.caption;
   result.push(
     { type: "text", id: "title", text: title, font: "bold", color: "#F4F5F9FF", align: "top_mid", x: 34, y: 1, z_index: 2 },
     { type: "text", id: "subtitle", text: sub, font: "tiny", color: frame.kind === "result" && frame.record ? accent : "#B9BEC8FF", align: "top_mid", x: 34, y: 10, z_index: 2 },

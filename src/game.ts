@@ -1,4 +1,4 @@
-import { createMatch, seriesMedian, SERIES_LENGTH, VERSUS_FOUL_MS } from "./match.ts";
+import { createMatch, seriesMedian, SERIES_LENGTH, VERSUS_FOUL_MS, VERSUS_LENGTH } from "./match.ts";
 
 export type Stage = "ready" | "awaiting-release" | "lighting" | "hold" | "extinguishing" | "reacting" | "result" | "closed";
 export type Frame =
@@ -99,7 +99,7 @@ export function createGame(p: Ports) {
       } else {
         const { player, attempt } = match.turn();
         const penalty = outcome === "jump" || outcome === "timeout" ? (VERSUS_FOUL_MS / 1000) + "S " : "";
-        draw({ kind: "result", text, caption: penalty + "P" + player + " " + attempt + "/5" + (penalty ? " START" : "  START"), record: false });
+        draw({ kind: "result", text, caption: penalty + "P" + player + " " + attempt + "/" + VERSUS_LENGTH + (penalty ? " START" : "  START"), record: false });
       }
       return;
     }

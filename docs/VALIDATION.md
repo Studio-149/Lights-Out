@@ -64,3 +64,8 @@
 
 - Versus fouls now use one 5000 ms attempt, with a 5S notice at handoff. A technical retry is still free. Solo score rules are unchanged.
 - Eighteen tests, typecheck and package build passed. Stock 1.5.1 emulator reproduced fouls by both players through all ten turns and showed a numeric draw and rematch. The mixed-result unit case verified a meaningful winner when both foul once. Both solo records were unchanged. See [penalty](emulator/lights-out-v0110-penalty-front@4x.png) and [draw](emulator/lights-out-v0110-draw-front@4x.png).
+
+## Lights Out 0.12.0
+
+- Versus uses three starts per player (six total), the middle result, and the same foul and rematch rules. Solo Five Runs still uses five.
+- Eighteen tests, typecheck, and package build passed. Stock 1.5.1 emulator displayed 1/3 and the final handoff, finished after six attempts, and started the rematch with the other player. Both solo records were unchanged.
