@@ -20,10 +20,12 @@ busy-emulator check .
 
 The catalog builds from the pinned public commit, not a local .tgz. `catalog.json` holds the listing text and the ordered, native-size screenshots. The package includes 8×8 color and 11×11 monochrome menu icons. Assets can be regenerated with `python3 design/make-assets.py`. The app uses the Bar’s local device API only, and stores names, sound preference and records locally. No official Formula 1 or EA recordings or artwork are included.
 
+The [prepared manifest](submission/applications/dev.studio149.lightsout/manifest.yml) pins `21b369b5135f7a692310537318d6d3575eb6960e` (0.13.0). The official local preflight reported 54 passed, zero failures, and zero warnings. Five checks need the catalog PR or its own build service.
+
 ## What to submit
 
 1. Review the [Terms for Authors](https://github.com/busy-app/busy-apps-catalog/blob/main/TERMS.md) and [contribution guide](https://github.com/busy-app/busy-apps-catalog/blob/main/CONTRIBUTING.md).
-2. In [busy-app/busy-apps-catalog](https://github.com/busy-app/busy-apps-catalog), open a pull request that adds only `applications/dev.studio149.lightsout/manifest.yml`. Use the [prepared manifest and draft PR](../submission/). The manifest pins the exact source SHA and references files present at that commit.
+2. In [busy-app/busy-apps-catalog](https://github.com/busy-app/busy-apps-catalog), open a pull request that adds only `applications/dev.studio149.lightsout/manifest.yml`. Use the [prepared manifest and draft PR](submission/). The manifest pins the exact source SHA and references files present at that commit.
 3. Review the authorship and device-testing declarations personally. The author played earlier versions on a physical Bar; the candidate was exercised in the official stock firmware emulator. Confirm the statements you intend to sign. No boxes have been ticked on your behalf.
 4. Contest participation is optional and separate. If entering, read the [contest rules](https://go.busy.app/terms-of-js-apps-contest) and select the optional checkbox only if you accept. The entry period ends December 7, 2026 at 23:59 UTC (December 8, 00:59 Munich); the rules also require publication by December 10 for prize eligibility. Catalog review and acceptance are not guaranteed.
 
