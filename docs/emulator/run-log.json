@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "app",
+    "text": "Installed dev.studio149.fivered 0.1.0",
+    "time": 1796323048935,
+    "at": 1796323048935
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.fivered (heap 128 KiB)",
+    "time": 1796323049294,
+    "at": 1796323049294
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.fivered log: five-red {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796323049735,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796323049735,
+    "at": 1796323049735
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.fivered log: five-red {\"outcome\":\"timeout\",\"request\":1796323081863,\"ack\":1796323081900,\"press\":null,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796323086902,
+    "at": 1796323086903
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.fivered exited: quit; heap peak 67.2 of 128 KiB",
+    "time": 1796323092015,
+    "at": 1796323092016
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.fivered (heap 128 KiB)",
+    "time": 1796323092352,
+    "at": 1796323092352
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.fivered log: five-red {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796323093615,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796323093615,
+    "at": 1796323093616
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.fivered log: five-red {\"outcome\":\"reaction\",\"request\":1796323101090,\"ack\":1796323101127,\"press\":1796323101384,\"sinceRequest\":294,\"sinceAck\":257}",
+    "time": 1796323101385,
+    "at": 1796323101386
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.fivered exited: finished; heap peak 67.2 of 128 KiB",
+    "time": 1796323102148,
+    "at": 1796323102149
+  }
+]

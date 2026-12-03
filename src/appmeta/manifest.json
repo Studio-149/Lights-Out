@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "dev.studio149.fivered",
+  "name": "Five Red",
+  "version": "0.1.0",
+  "api_version": "27.15.0",
+  "description": "Five red lights. Wait for lights out. Hit Start.",
+  "author": "Studio 149"
+}

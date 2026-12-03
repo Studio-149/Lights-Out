@@ -4,23 +4,35 @@
 
 An offline race-start reaction game for BUSY Bar, by **Studio 149**.
 
-Five red lights illuminate. Wait for them to go out, then hit Start. Press early and it is a jump start.
+Press and release **Start** to begin. Five red lights come on. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Press and release Start to retry. A short **Back** cancels the attempt, or exits from Ready.
 
-## Status
+![Five red lights on the BUSY Bar front display](docs/emulator/five-lamps-front@4x.png)
 
-The name and repository were confirmed on **3 December 2026**. The first milestone is a small timing prototype on stock BUSY Bar firmware. No installable app release or physical timing validation is available yet.
+## M0 timing prototype
 
-The intended first release has quick practice, a five-attempt challenge, and a locally saved personal best. Reaction times will be approximate; their scoring convention and display precision must be validated on a physical Bar.
+The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. Five-attempt mode and persistent bests are planned for after the physical test.
 
-## Development
+- [Validation and physical test checklist](docs/VALIDATION.md)
+- [App brief](docs/APP-BRIEF.md) and [original first development task](docs/FIRST-TASK.md)
+- [Current BUSY agent guidance](https://go.busy.app/agents)
 
-- [App brief](docs/APP-BRIEF.md): game loop, controls, scope, timing evidence and acceptance criteria.
-- [First development task](docs/FIRST-TASK.md): a ready-to-use prompt for the first playable prototype.
-- [Agent instructions](AGENTS.md): repository-specific development rules.
-- [Current BUSY guidance](https://go.busy.app/agents): the canonical starting point for each BUSY task.
+## Build and run
 
-The proposed manifest ID is `dev.studio149.fivered`. The app will build from this repository's own source, package manifest and committed lockfile. Build and install commands will be documented when the prototype exists.
+Use Node 24 and run these from the repository root:
 
-## Project context
+```sh
+npm ci
+npm test
+npm run typecheck
+npm run build
+```
 
-The [Studio149 BUSY Bar Lab](https://github.com/Studio-149/BUSY-Bar-Lab) holds shared planning and tooling for collaborators who have access. That private repository is optional context; Five Red's public build must be self-contained.
+The build produces `dist/dev.studio149.fivered.tgz`. Connect the intended Bar by USB, move the selector to **APPS**, and verify the device before installing:
+
+```sh
+curl -fsS --max-time 3 http://10.0.4.20/api/status/firmware
+npm run app:install
+npm run app:run
+```
+
+For a loopback emulator use the same commands with `-- --addr 127.0.0.1:<device-port>` after `app:install` and `app:run`. Do not pass an address to the build. No accounts, external service, or private Lab checkout are required. The [Studio 149 Lab](https://github.com/Studio-149/BUSY-Bar-Lab) is optional maintainer context.

@@ -96,6 +96,8 @@ Keep one draw request in flight. During the final hold/reaction period, avoid an
 
 ### M0 — playable timing probe
 
+**Status:** Implemented and exercised on the official 1.5.1 emulator. See [M0 validation](VALIDATION.md) for the tests, provisional display convention, and remaining physical-device check.
+
 Build only Ready, the five lights, randomized hold, reaction capture, false start, timeout and retry. Include unobtrusive timing diagnostics captured in memory and emitted after the attempt. Use the official emulator to verify state behavior and prepare a package for the physical Bar.
 
 Verify held/early/double presses, Back in every phase, ignored trailing events, transition presses, timeout, draw failure, stale callbacks and invalid time differences. These are meaningful state tests; avoid expanding a test suite around trivial rendering details.

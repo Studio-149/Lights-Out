@@ -1,0 +1,17 @@
+# M0 validation
+
+## Observed
+
+- macOS arm64; Node 24.23.0, npm 11.21.3; official scaffold 0.4.0, BUSY CLI 0.6.0, busy-lib 0.21.1, TypeScript 6.0.3, Vite 8.1.4.
+- Six automated timing tests passed, including held and duplicate input, early press, ambiguous pending draw, Back in all five active phases, timeout, draw failure, stale completion and detectable clock jumps. Typecheck and package build passed.
+- Official headless emulator release v0.1.0-beta.8, commit `dc97750700d5a8921d7b34a598b786bbd9381139`; stock emulated 1.5.1, API 27.16.0. The independent app manifest keeps an API 27.15.0 compatibility floor for the documented Back behavior. 1.4.1 compatibility is not verified for Five Red.
+- Installed and launched the native package, observed five successive lamps then an all-black front frame, tried jump start, a timed reaction, timeout, and Back cancel/exit. The virtual session exited normally with a 67.2 KiB peak of the default 128 KiB. See [run log](emulator/run-log.json) and native [front](emulator/five-lamps-front.png) / [rear](emulator/five-lamps-back.png) captures. The rear uses firmware mirroring.
+- One scripted emulator sample recorded 37 ms between draw request and acknowledgement, and 257 ms from acknowledgement to virtual input handler. That is not a hardware latency estimate.
+- npm's production dependency audit reported no advisories. Its development audit reported CLI and Vite advisories with no fix offered on these pins; this project uses the package builder, not a Vite dev server.
+
+## Physical-device acceptance still pending
+
+1. Install only Five Red on the intended stock 1.5.1 device. Verify Ready, a held arming press, a jump start, timeout and Back during the countdown. Confirm that the black stimulus is clean and the rear follows without a conflicting cue.
+2. Run about 20–30 attempts and, if possible, film the front LEDs and Start button in the same frame at 120/240 fps. Include a few presses near the boundary and ordinary background activity.
+3. Compare visible lights-out/button frame intervals to the two raw software intervals in post-round logs. Note typical spread and unexpected outliers. Do not treat either camera or software timestamps as calibrated hardware timing, or subtract a guessed constant.
+4. Decide whether the result feels fair enough for a casual game before adding a five-attempt mode or saved bests. No personal best is recorded in M0.
