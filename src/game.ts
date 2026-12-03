@@ -1,9 +1,9 @@
 export type Stage = "ready" | "awaiting-release" | "lighting" | "hold" | "extinguishing" | "reacting" | "result" | "closed";
 export type Frame =
-  | { kind: "ready" }
+  | { kind: "ready"; best: number | null }
   | { kind: "lamps"; count: number }
   | { kind: "black" }
-  | { kind: "result"; text: string; caption: string };
+  | { kind: "result"; text: string; caption: string; record: boolean };
 export type Timing = {
   outcome: "reaction" | "jump" | "timeout" | "retry";
   request: number | null;
@@ -20,6 +20,7 @@ type Ports = {
   draw(frame: Frame): Promise<void>;
   report(value: Timing): void;
   exit(): void;
+  scores?: { load(): string | null; save(best: string): void };
 };
 type Work = { frame: Frame; token: number; onStart?: () => void; onAck?: () => void };
 
@@ -28,7 +29,17 @@ export const TIMEOUT_MS = 5000;
 const MAX_DRAW_MS = 1000;
 const MAX_TIMER_SLIP_MS = 500;
 
+function readBest(p: Ports): number | null {
+  try {
+    const raw = p.scores?.load();
+    if (!raw || !/^[1-9][0-9]{0,3}$/.test(raw)) return null;
+    const value = Number(raw);
+    return value <= TIMEOUT_MS && value % 10 === 0 ? value : null;
+  } catch { return null; }
+}
+
 export function createGame(p: Ports) {
+  let best = readBest(p);
   let stage: Stage = "ready";
   let token = 0;
   let down = false;
@@ -55,11 +66,21 @@ export function createGame(p: Ports) {
       sinceAck: ack === null || press === null ? null : press - ack,
     });
     let text: string;
-    if (outcome === "reaction" && elapsed !== undefined) text = "~" + String(elapsed) + " ms";
+    let record = false;
+    if (outcome === "reaction" && elapsed !== undefined) {
+      text = "~" + String(elapsed) + " ms";
+      if (best === null || elapsed < best) {
+        best = elapsed;
+        record = true;
+        // Never access storage during the stimulus or reaction window.
+        try { p.scores?.save(String(best)); } catch { /* Keep the session best. */ }
+      }
+    }
     else if (outcome === "jump") text = "JUMP START";
     else if (outcome === "timeout") text = "TOO LATE";
     else text = "RETRY";
-    draw({ kind: "result", text, caption: "START TO RETRY" });
+    const caption = record ? "PB!  START AGAIN" : outcome === "reaction" && best !== null ? "BEST ~" + best + "  START" : "START TO RETRY";
+    draw({ kind: "result", text, caption, record });
   }
 
   function draw(frame: Frame, onAck?: () => void, onStart?: () => void) {
@@ -132,7 +153,7 @@ export function createGame(p: Ports) {
       invalidate();
       stage = wasReady ? "closed" : "ready";
       if (wasReady) { if (!drawing) p.exit(); }
-      else draw({ kind: "ready" });
+      else draw({ kind: "ready", best });
       return;
     }
     if (key !== "start") return;
@@ -160,11 +181,11 @@ export function createGame(p: Ports) {
       const elapsed = ack === null ? NaN : entered - ack;
       if (!Number.isFinite(elapsed) || elapsed <= 0) finish("retry");
       else if (elapsed > TIMEOUT_MS) finish("timeout");
-      // M0 only: coarse, provisional elapsed time from draw acknowledgement, not physical onset.
-      else finish("reaction", Math.round(elapsed / 10) * 10);
+      // Coarse, provisional elapsed time from draw acknowledgement, not physical onset.
+      else finish("reaction", Math.max(10, Math.round(elapsed / 10) * 10));
     }
   }
 
-  draw({ kind: "ready" });
+  draw({ kind: "ready", best });
   return { input, state: () => stage };
 }

@@ -1,15 +1,15 @@
-# First development task — Five Red
+# First development task — Lights Out
 
-Use this task in the **Studio-149/Five-Red** repository after its current instructions and files are available to the development environment. The app must remain buildable without access to the private Lab.
+Use this task in the **Studio-149/Lights-Out** repository after its current instructions and files are available to the development environment. The app must remain buildable without access to the private Lab.
 
 ## Ready-to-use prompt
 
 ```text
-Build the first playable native BUSY Bar timing prototype for Five Red in this repository.
+Build the first playable native BUSY Bar timing prototype for Lights Out in this repository.
 
 Read AGENTS.md and docs/APP-BRIEF.md first. Fetch https://go.busy.app/agents and follow its current guidance for the environment. Inspect existing files and preserve them when scaffolding. Use the official tools, stock firmware, and supported APIs. Keep the app independently buildable with its own package.json and committed supported lockfile.
 
-Identity: Five Red, by Studio 149. Intended manifest ID: dev.studio149.fivered. Choose the API minimum from actual endpoint requirements. Record actual Node, CLI, library, emulator and firmware versions. The physical timing target is firmware 1.5.1; do not assume the Lab's existing 1.4.1 emulator proves that behavior, and do not silently change the Lab pins.
+Identity: Lights Out, by Studio 149. Intended manifest ID: dev.studio149.lightsout. Choose the API minimum from actual endpoint requirements. Record actual Node, CLI, library, emulator and firmware versions. The physical timing target is firmware 1.5.1; do not assume the Lab's existing 1.4.1 emulator proves that behavior, and do not silently change the Lab pins.
 
 Implement M0 only: Ready, Start press followed by release, five sequential red lights, a randomized final hold, one lights-out update, first Start-press capture, jump start, timeout and quick retry. Use the explicit state model in the brief. Ignore trailing Start short/long/repeat events. Require release before each attempt. Back cancels; long Back remains firmware-controlled. Do not resume a paused countdown.
 

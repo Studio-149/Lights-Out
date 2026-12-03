@@ -1,16 +1,16 @@
-# Five Red
+# Lights Out
 
 **Hold your nerve. Beat your best.**
 
 An offline race-start reaction game for BUSY Bar, by **Studio 149**.
 
-Press and release **Start** to begin. Five red lights come on. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Press and release Start to retry. A short **Back** cancels the attempt, or exits from Ready.
+Press and release **Start** to begin. Five red lights come on. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Release Start after a result, then tap it once more for an instant rematch. The fastest valid time is saved on the Bar, including after reopening the app. A short **Back** cancels the attempt, or exits from Ready.
 
 ![Five red lights on the BUSY Bar front display](docs/emulator/five-lamps-front@4x.png)
 
-## M0 timing prototype
+## Playable prototype
 
-The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. Five-attempt mode and persistent bests are planned for after the physical test.
+The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account.
 
 - [Validation and physical test checklist](docs/VALIDATION.md)
 - [App brief](docs/APP-BRIEF.md) and [original first development task](docs/FIRST-TASK.md)
@@ -27,7 +27,7 @@ npm run typecheck
 npm run build
 ```
 
-The build produces `dist/dev.studio149.fivered.tgz`. Connect the intended Bar by USB, move the selector to **APPS**, and verify the device before installing:
+The build produces `dist/dev.studio149.lightsout.tgz`. Connect the intended Bar by USB, move the selector to **APPS**, and verify the device before installing:
 
 ```sh
 curl -fsS --max-time 3 http://10.0.4.20/api/status/firmware

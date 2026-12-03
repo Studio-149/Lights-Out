@@ -2,13 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createGame, type Frame, type Timing } from "../src/game.ts";
 
-function rig() {
+function rig(scores?: { load(): string | null; save(best: string): void }) {
   let now = 10000, id = 0, exited = 0;
   let delay = false, fail = false;
   let complete: (() => void) | undefined;
   const timers = new Map<number, { at: number; fn(): void }>();
   const frames: Frame[] = [], reports: Timing[] = [];
   const g = createGame({
+    scores,
     now: () => now,
     random: () => 0,
     later: (fn, ms) => { timers.set(++id, { at: now + ms, fn }); return id; },
@@ -109,4 +110,35 @@ test("detectable clock change and a stalled draw are unscored", async () => {
   const d = rig(); await d.start(); await d.elapsed(4000); d.delay(); await d.elapsed(1000);
   await d.elapsed(1100); await d.complete(); assert.equal(d.reports[0].outcome, "retry");
   const t = rig(); await t.start(); await t.runLateTimer(2000); assert.equal(t.reports[0].outcome, "retry");
+});
+
+test("first correct reaction saves; slower retries and false starts cannot overwrite it", async () => {
+  let stored: string | null = null;
+  let writes = 0;
+  const scores = { load: () => stored, save: (v: string) => { stored = v; writes++; } };
+  const h = rig(scores); await h.start(); await h.elapsed(5000);
+  assert.equal(writes, 0);
+  await h.elapsed(218); h.button("press"); await h.flush();
+  assert.equal(stored, "220"); assert.equal(writes, 1);
+  assert.deepEqual(h.frames.at(-1), {kind:"result",text:"~220 ms",caption:"PB!  START AGAIN",record:true});
+  h.button("press"); await h.flush(); assert.equal(h.g.state(), "result");
+  h.button("release"); await h.start(); await h.elapsed(5000);
+  await h.elapsed(320); h.button("press"); await h.flush();
+  assert.equal(writes, 1); assert.equal(stored, "220");
+  h.button("release"); await h.start(); h.button("press"); await h.flush();
+  assert.equal(writes, 1);
+  const reopened = rig(scores); await reopened.flush();
+  assert.deepEqual(reopened.frames[0], {kind:"ready",best:220});
+  await reopened.start(); await reopened.elapsed(5169); reopened.button("press"); await reopened.flush();
+  assert.equal(stored, "170"); assert.equal(writes, 2);
+});
+
+test("bad or unavailable storage never blocks the game or shows an invalid best", async () => {
+  for (const raw of ["NaN","-10","3e2","5001","221","0"]) {
+    const h = rig({load:()=>raw,save:()=>{throw new Error("unavailable");}});
+    await h.flush(); assert.deepEqual(h.frames[0], {kind:"ready",best:null});
+    await h.start(); await h.elapsed(5200);h.button("press");await h.flush();
+    assert.equal(h.reports[0].outcome,"reaction");
+    h.back();await h.flush();assert.deepEqual(h.frames.at(-1),{kind:"ready",best:200});
+  }
 });

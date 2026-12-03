@@ -1,0 +1,51 @@
+[
+  {
+    "kind": "app",
+    "text": "Installed dev.studio149.lightsout 0.2.0",
+    "time": 1796331278561,
+    "at": 1796331278561
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796331278669,
+    "at": 1796331278669
+  },
+  {
+    "kind": "info",
+    "text": "dev.studio149.lightsout [JsLocalStorage] Failed to open file: \"/ext/apps_data/jsrunner/dev.studio149.lightsout.localstorage.json\".",
+    "time": 1796331278685,
+    "at": 1796331278685,
+    "note": "no saved data yet: the app's first launch, this is normal"
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796331279046,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796331279047,
+    "at": 1796331279047
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796331286586,\"ack\":1796331286623,\"press\":1796331286836,\"sinceRequest\":250,\"sinceAck\":213}",
+    "time": 1796331286836,
+    "at": 1796331286836
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 68.1 of 128 KiB",
+    "time": 1796331305049,
+    "at": 1796331305049
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796331305569,
+    "at": 1796331305569
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 68.2 of 128 KiB",
+    "time": 1796331305880,
+    "at": 1796331305880
+  }
+]

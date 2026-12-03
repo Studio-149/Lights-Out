@@ -1,19 +1,19 @@
-# Five Red — app brief
+# Lights Out — app brief
 
 Updated **3 December 2026 (Europe/Berlin)**.
 
 ## Decision and identity
 
-Berkay proposed a five-red-light reaction game inspired by a race start, then approved moving it into naming and development preparation. He explicitly selected **Five Red** and **Studio-149/Five-Red**, and created the public repository. This brief is the implementation starting point; detailed gameplay defaults below may change after the prototype.
+Berkay proposed a five-red-light reaction game inspired by a race start, then approved moving it into naming and development preparation. Berkay created the public repository as Five Red, then chose the final name **Lights Out** after playing the prototype. This brief is the implementation starting point; detailed gameplay defaults below may change after the prototype.
 
 | Item | Direction |
 | --- | --- |
-| App name | **Five Red** — confirmed |
-| Repository | [Studio-149/Five-Red](https://github.com/Studio-149/Five-Red) — created by Berkay |
+| App name | **Lights Out** — confirmed |
+| Repository | [Studio-149/Lights-Out](https://github.com/Studio-149/Lights-Out) — created by Berkay |
 | Creator | Studio 149 |
 | Tagline | Hold your nerve. Beat your best. |
 | Description | An offline race-start reaction game for BUSY Bar. Five red lights. Wait for lights out. Hit Start. |
-| Intended manifest ID | `dev.studio149.fivered` |
+| Intended manifest ID | `dev.studio149.lightsout` |
 | Platform | Native BUSY Bar JavaScript app on stock firmware |
 | First milestone | Small practice/timing prototype, followed by physical validation |
 
@@ -77,7 +77,7 @@ Use an explicit state model:
 
 ## Timing evidence and limits
 
-The source investigation concerns stock firmware **1.5.1**, commit `2847aa037360490a2e7806fcc5c03f2ac3544bb3`. These are source findings, not measurements of Five Red running on hardware.
+The source investigation concerns stock firmware **1.5.1**, commit `2847aa037360490a2e7806fcc5c03f2ac3544bb3`. These are source findings, not measurements of Lights Out running on hardware.
 
 | Finding | Design consequence |
 | --- | --- |
@@ -116,13 +116,13 @@ Verify a clean independent install and build from a supported committed lockfile
 
 Use the official scaffolder and BUSY tooling according to current guidance. The repository owns its manifest, package.json, lockfile, source and required assets. The catalog build must not fetch private Lab content. Keep emulator state, secrets and dependencies out of source control.
 
-The shared Lab currently pins emulator commit `ffd689bb3b29736062d025dbd169bf7d20b8ebd5`, firmware 1.4.1 and API 27.15.0. That is a historical verified baseline, not proof of parity with the physical 1.5.1 device. Review a suitable official emulator revision for Five Red, record it separately, and leave the Lab's pins unchanged unless an update is independently reviewed. Choose the manifest API minimum from the endpoints actually used.
+The shared Lab currently pins emulator commit `ffd689bb3b29736062d025dbd169bf7d20b8ebd5`, firmware 1.4.1 and API 27.15.0. That is a historical verified baseline, not proof of parity with the physical 1.5.1 device. Review a suitable official emulator revision for Lights Out, record it separately, and leave the Lab's pins unchanged unless an update is independently reviewed. Choose the manifest API minimum from the endpoints actually used.
 
 ## Discovery and references
 
 On 3 December 2026, the reviewed BUSY catalog contained 143 application manifests, with 23 open and 170 closed PRs inspected. No exact race-start game surfaced in that bounded scan. [Catalog snapshot](https://github.com/busy-app/busy-apps-catalog/tree/cc7eb63e02559ffd501e6745cbd4102d68cdf632) · [Bop Back](https://github.com/busy-app/busy-apps-catalog/pull/223) is a nearby rhythm-game reference, not proof of calibrated reaction timing.
 
-The name **Lights Out** is already used by other reaction games, including [F1RaceDraft](https://www.f1racedraft.com/games/lights-out). Five Red was chosen for a compact identity tied to our five red lamps. No exclusivity claim is made from the naming search.
+The name **Lights Out** is already used by other reaction games, including [F1RaceDraft](https://www.f1racedraft.com/games/lights-out). The working title Five Red was replaced by Lights Out after the first physical playtest. No exclusivity claim is made from the naming search.
 
 Start each implementation task with **https://go.busy.app/agents**. Useful supporting references:
 

@@ -15,3 +15,9 @@
 2. Run about 20–30 attempts and, if possible, film the front LEDs and Start button in the same frame at 120/240 fps. Include a few presses near the boundary and ordinary background activity.
 3. Compare visible lights-out/button frame intervals to the two raw software intervals in post-round logs. Note typical spread and unexpected outliers. Do not treat either camera or software timestamps as calibrated hardware timing, or subtract a guessed constant.
 4. Decide whether the result feels fair enough for a casual game before adding a five-attempt mode or saved bests. No personal best is recorded in M0.
+
+## Lights Out 0.2.0
+
+- Renamed the playable app to Lights Out and changed its ID to `dev.studio149.lightsout`; the original Five Red prototype used `dev.studio149.fivered`.
+- Eight timing and persistence tests, TypeScript checking, and the production package build passed. Only improved, valid results are saved; storage failure leaves an in-session best and does not interrupt play.
+- In the official stock 1.5.1 emulator, verified a jump start, a fresh Start rematch, five lit lamps followed by a true black frame, and a valid best that survived quitting and relaunching the app. See the [run log](emulator/lights-out-v020-log.json) and the [reopened front](emulator/lights-out-reopened-front@4x.png). The 210 ms sample is software timing, not physical calibration.

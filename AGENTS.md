@@ -1,6 +1,6 @@
-# Five Red
+# Lights Out
 
-Five Red is a native JavaScript reaction game for BUSY Bar. The name and repository `Studio-149/Five-Red` are confirmed. Read [the app brief](docs/APP-BRIEF.md) and [the first task](docs/FIRST-TASK.md) before implementation. Update the status and evidence as work progresses.
+Lights Out is a native JavaScript reaction game for BUSY Bar. The name and repository `Studio-149/Lights-Out` are confirmed. Read [the app brief](docs/APP-BRIEF.md) and [the first task](docs/FIRST-TASK.md) before implementation. Update the status and evidence as work progresses.
 
 ## Current guidance and scope
 
@@ -22,7 +22,7 @@ Five Red is a native JavaScript reaction game for BUSY Bar. The name and reposit
 
 - Node runs development tools; app code runs in embedded JerryScript. Start with Node 24, then follow verified upstream requirements and record deliberate version changes.
 - Keep the app's manifest, package.json, supported lockfile, required resources and build instructions in this repository. Do not fetch the private Lab during install, build or catalog packaging.
-- The intended app ID is `dev.studio149.fivered`. Select the minimum API version from actual endpoint requirements and distinguish it from the firmware versions tested.
+- The intended app ID is `dev.studio149.lightsout`. Select the minimum API version from actual endpoint requirements and distinguish it from the firmware versions tested.
 - The Lab currently pins firmware 1.4.1; the physical timing investigation concerns 1.5.1. Review and record an appropriate official emulator pin for this app. Do not silently change the Lab's pin or claim version parity without checking it.
 
 ## Evidence required
