@@ -57,3 +57,8 @@ Version **0.13.0** has been submitted in [BUSY Apps Catalog PR #309](https://git
 - [MIT license](LICENSE)
 
 Lights Out is an independent Studio 149 app. Its artwork and sounds are original. No official racing or game audio is included.
+
+## More from Studio 149
+
+[Weft](https://github.com/Studio-149/Weft) is our next BUSY Bar project: a tactile pixel loom. Its development brief and tooling live in its own repository; the two apps build independently.
+
