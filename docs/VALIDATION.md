@@ -33,3 +33,8 @@
 
 - Replaced the first-light buzzer with one original 95 ms pip per acknowledged red lamp. Audio is optional and non-blocking. Cancelled or failed frames cannot queue a pip; there is no sixth cue at lights-out.
 - Ten tests, typecheck and package build passed. Stock 1.5.1 emulator verified five audio plays spaced about one second apart, a true black reaction frame, no audio at blackout, a scored reaction, and preservation of the 0.3.0 best. See [final run log](emulator/lights-out-v040-log.json).
+
+## Lights Out 0.5.0
+
+- Click OK between rounds to toggle only the app's start-light sound. The title or result confirms the state; the preference is stored independently of the personal best. OK is ignored during an attempt.
+- Eleven automated tests, typecheck and package build passed. Stock 1.5.1 emulator: muted after relaunch, zero audio cues during the muted round, ignored an in-round OK press, re-enabled five pips, silent blackout, and unchanged personal best. See [final run log](emulator/lights-out-v050-log.json).

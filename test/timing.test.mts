@@ -2,14 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createGame, type Frame, type Timing } from "../src/game.ts";
 
-function rig(scores?: { load(): string | null; save(best: string): void }, lightCue?: (count: number) => void) {
+function rig(scores?: { load(): string | null; save(best: string): void }, lightCue?: (count: number) => void, audio?: { load(): string | null; save(value: "off" | "on"): void }) {
   let now = 10000, id = 0, exited = 0;
   let delay = false, fail = false;
   let complete: (() => void) | undefined;
   const timers = new Map<number, { at: number; fn(): void }>();
   const frames: Frame[] = [], reports: Timing[] = [];
   const g = createGame({
-    scores, lightCue,
+    scores, lightCue, audio,
     now: () => now,
     random: () => 0,
     later: (fn, ms) => { timers.set(++id, { at: now + ms, fn }); return id; },
@@ -159,4 +159,31 @@ test("cancelled or failed red draws do not beep", async () => {
   assert.deepEqual(cues, []);
   h.fail(); await h.start();
   assert.deepEqual(cues, []);
+});
+
+test("wheel mutes between rounds only, preserves the result, and saves game-only sound", async () => {
+  let pref: string | null = null;
+  let writes = 0;
+  const audio = { load: () => pref, save: (v: string) => { pref = v; writes++; } };
+  const cues: number[] = [];
+  const h = rig(undefined, (n) => cues.push(n), audio);
+  await h.flush();
+  h.g.input("ok","press"); h.g.input("ok","repeat"); h.g.input("ok","release");
+  assert.equal(writes,0);
+  h.g.input("ok","short"); await h.flush();
+  assert.equal(pref,"off");
+  assert.deepEqual(h.frames.at(-1),{kind:"ready",best:null,sound:"SOUND OFF"});
+  await h.start();h.g.input("ok","short");
+  await h.elapsed(5000);h.g.input("ok","short");
+  await h.elapsed(210);h.button("press");await h.flush();
+  assert.equal(writes,1);assert.deepEqual(cues,[]);
+  const result=h.frames.at(-1);
+  assert.equal(result?.kind,"result");
+  h.button("release");h.g.input("ok","short");await h.flush();
+  assert.equal(pref,"on");assert.deepEqual(h.frames.at(-1),{...result,caption:"SOUND ON"});
+  await h.start();await h.elapsed(5000);assert.deepEqual(cues,[1,2,3,4,5]);
+  pref="off";
+  const reopened=rig(undefined,(n)=>cues.push(n),audio);
+  await reopened.start();await reopened.elapsed(5000);
+  assert.deepEqual(cues,[1,2,3,4,5]);
 });

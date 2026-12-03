@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "app",
+    "text": "Installed dev.studio149.lightsout 0.5.0",
+    "time": 1796333102052,
+    "at": 1796333102052
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796333102157,
+    "at": 1796333102158
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 73.0 of 128 KiB",
+    "time": 1796333103337,
+    "at": 1796333103337
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796333103800,
+    "at": 1796333103800
+  },
+  {
+    "kind": "system",
+    "text": "Audio: /ext/user_assets/dev.studio149.lightsout/sounds/grid-pip.snd, 0.1 s",
+    "time": 1796333107673,
+    "at": 1796333107673
+  },
+  {
+    "kind": "system",
+    "text": "Audio: /ext/user_assets/dev.studio149.lightsout/sounds/grid-pip.snd, 0.1 s",
+    "time": 1796333108632,
+    "at": 1796333108632
+  },
+  {
+    "kind": "system",
+    "text": "Audio: /ext/user_assets/dev.studio149.lightsout/sounds/grid-pip.snd, 0.1 s",
+    "time": 1796333109691,
+    "at": 1796333109691
+  },
+  {
+    "kind": "system",
+    "text": "Audio: /ext/user_assets/dev.studio149.lightsout/sounds/grid-pip.snd, 0.1 s",
+    "time": 1796333110752,
+    "at": 1796333110752
+  },
+  {
+    "kind": "system",
+    "text": "Audio: /ext/user_assets/dev.studio149.lightsout/sounds/grid-pip.snd, 0.1 s",
+    "time": 1796333111811,
+    "at": 1796333111812
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796333114927,\"ack\":1796333114964,\"press\":1796333115275,\"sinceRequest\":348,\"sinceAck\":311}",
+    "time": 1796333115276,
+    "at": 1796333115276
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 73.0 of 128 KiB",
+    "time": 1796333116128,
+    "at": 1796333116128
+  }
+]

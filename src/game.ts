@@ -1,6 +1,6 @@
 export type Stage = "ready" | "awaiting-release" | "lighting" | "hold" | "extinguishing" | "reacting" | "result" | "closed";
 export type Frame =
-  | { kind: "ready"; best: number | null }
+  | { kind: "ready"; best: number | null; sound?: "SOUND OFF" | "SOUND ON" }
   | { kind: "lamps"; count: number }
   | { kind: "black" }
   | { kind: "result"; text: string; caption: string; record: boolean };
@@ -21,6 +21,7 @@ type Ports = {
   report(value: Timing): void;
   exit(): void;
   lightCue?(count: number): void;
+  audio?: { load(): string | null; save(value: "off" | "on"): void };
   scores?: { load(): string | null; save(best: string): void };
 };
 type Work = { frame: Frame; token: number; onStart?: () => void; onAck?: () => void };
@@ -41,6 +42,9 @@ function readBest(p: Ports): number | null {
 
 export function createGame(p: Ports) {
   let best = readBest(p);
+  let muted = false;
+  try { muted = p.audio?.load() === "off"; } catch { /* Default to sound. */ }
+  let lastResult: Extract<Frame, { kind: "result" }> | undefined;
   let stage: Stage = "ready";
   let token = 0;
   let down = false;
@@ -81,7 +85,8 @@ export function createGame(p: Ports) {
     else if (outcome === "timeout") text = "TOO LATE";
     else text = "RETRY";
     const caption = record ? "PB!  START AGAIN" : outcome === "reaction" && best !== null ? "BEST ~" + best + "  START" : "START TO RETRY";
-    draw({ kind: "result", text, caption, record });
+    lastResult = { kind: "result", text, caption, record };
+    draw(lastResult);
   }
 
   function draw(frame: Frame, onAck?: () => void, onStart?: () => void) {
@@ -131,7 +136,7 @@ export function createGame(p: Ports) {
     draw({ kind: "lamps", count }, () => {
       // Only a current, acknowledged red-lamp frame can trigger audio.
       // Audio does not gate the next lamp or run during the reaction window.
-      try { p.lightCue?.(count); } catch { /* Audio is optional. */ }
+      try { if (!muted) p.lightCue?.(count); } catch { /* Audio is optional. */ }
       if (count < 5) { wait(LIGHT_MS, () => lamps(count + 1)); return; }
       stage = "hold";
       wait(1000 + Math.floor(p.random() * 3001), extinguish);
@@ -152,6 +157,16 @@ export function createGame(p: Ports) {
 
   function input(key: string, action: string) {
     if (stage === "closed") return;
+    if (key === "ok" && action === "short") {
+      if (stage === "ready" || stage === "result") {
+        muted = !muted;
+        try { p.audio?.save(muted ? "off" : "on"); } catch { /* Keep the session setting. */ }
+        const label = muted ? "SOUND OFF" : "SOUND ON";
+        if (stage === "result" && lastResult) draw({ ...lastResult, caption: label });
+        else draw({ kind: "ready", best, sound: label });
+      }
+      return;
+    }
     if (key === "back" && action === "short") {
       const wasReady = stage === "ready";
       invalidate();
