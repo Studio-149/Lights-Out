@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "app",
+    "text": "Installed dev.studio149.lightsout 0.3.0",
+    "time": 1796331957606,
+    "at": 1796331957607
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796331957712,
+    "at": 1796331957712
+  },
+  {
+    "kind": "system",
+    "text": "Audio: /ext/user_assets/dev.studio149.lightsout/sounds/grid-ready.snd, 0.1 s",
+    "time": 1796331958639,
+    "at": 1796331958640
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"jump\",\"request\":null,\"ack\":null,\"press\":1796331958883,\"sinceRequest\":null,\"sinceAck\":null}",
+    "time": 1796331958883,
+    "at": 1796331958883
+  },
+  {
+    "kind": "system",
+    "text": "Audio: /ext/user_assets/dev.studio149.lightsout/sounds/grid-ready.snd, 0.1 s",
+    "time": 1796331959459,
+    "at": 1796331959459
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796331966707,\"ack\":1796331966744,\"press\":1796331967017,\"sinceRequest\":310,\"sinceAck\":273}",
+    "time": 1796331967018,
+    "at": 1796331967018
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 72.3 of 128 KiB",
+    "time": 1796331967534,
+    "at": 1796331967535
+  }
+]

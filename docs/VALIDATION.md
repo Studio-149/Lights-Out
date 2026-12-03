@@ -21,3 +21,10 @@
 - Renamed the playable app to Lights Out and changed its ID to `dev.studio149.lightsout`; the original Five Red prototype used `dev.studio149.fivered`.
 - Eight timing and persistence tests, TypeScript checking, and the production package build passed. Only improved, valid results are saved; storage failure leaves an in-session best and does not interrupt play.
 - In the official stock 1.5.1 emulator, verified a jump start, a fresh Start rematch, five lit lamps followed by a true black frame, and a valid best that survived quitting and relaunching the app. See the [run log](emulator/lights-out-v020-log.json) and the [reopened front](emulator/lights-out-reopened-front@4x.png). The 210 ms sample is software timing, not physical calibration.
+
+## Lights Out 0.3.0
+
+- Custom 8×8 color and 11×11 monochrome menu icons, a race-grid title and results treatment, and a short original first-light buzzer. Native icons and the 145 ms mono cue are reproducible with `python3 design/make-assets.py`.
+- The cue uses the device's current volume, plays only on the first lamp and ends well before the final hold. Lights-out remains black and silent. The reaction state machine is unchanged.
+
+- Official stock 1.5.1 emulator: the Apps response referenced the custom icon, an existing 0.2.0 best survived the update, audio playback was logged once at the first lamp in each of two rounds, and the final all-black frame remained intact. See [final run log](emulator/lights-out-v030-log.json). Physical audio loudness and timing are separate checks.

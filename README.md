@@ -1,12 +1,14 @@
 # Lights Out
 
+![Lights Out, a race-start reaction game by Studio 149](design/lights-out.svg)
+
 **Hold your nerve. Beat your best.**
 
 An offline race-start reaction game for BUSY Bar, by **Studio 149**.
 
-Press and release **Start** to begin. Five red lights come on. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Release Start after a result, then tap it once more for an instant rematch. The fastest valid time is saved on the Bar, including after reopening the app. A short **Back** cancels the attempt, or exits from Ready.
+Press and release **Start** to begin. Five red lights come on. The first light plays a short original cue at the Bar’s current volume; lights-out itself is silent. Wait for all five to go dark, then hit **Start**. Pressing early is a jump start. Release Start after a result, then tap it once more for an instant rematch. The fastest valid time is saved on the Bar, including after reopening the app. A short **Back** cancels the attempt, or exits from Ready.
 
-![Five red lights on the BUSY Bar front display](docs/emulator/five-lamps-front@4x.png)
+![Five red lights on the BUSY Bar front display](docs/emulator/lights-out-v030-grid-front@4x.png)
 
 ## Playable prototype
 

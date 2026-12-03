@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="180" viewBox="0 0 640 180" role="img" aria-labelledby="name">
+<title id="name">Lights Out, a race-start reaction game by Studio 149</title>
+<rect width="640" height="180" rx="18" fill="#121318"/>
+<path d="M37 139h109l-12 8H37z" fill="#ff3047"/>
+<g fill="#ff3047">
+<rect x="37" y="46" width="13" height="13" rx="4"/><rect x="61" y="46" width="13" height="13" rx="4"/><rect x="85" y="46" width="13" height="13" rx="4"/><rect x="109" y="46" width="13" height="13" rx="4"/><rect x="133" y="46" width="13" height="13" rx="4"/>
+</g>
+<path d="M55 115h72l-18-32H73z" fill="#edf1f7"/><path d="M89 89h4v11h-4z" fill="#121318"/>
+<text x="177" y="102" fill="#edf1f7" font-family="system-ui,sans-serif" font-size="55" font-weight="800" letter-spacing="2">LIGHTS OUT</text>
+<text x="182" y="138" fill="#a2a5af" font-family="monospace" font-size="16" letter-spacing="2">RACE START  /  STUDIO 149</text>
+</svg>
