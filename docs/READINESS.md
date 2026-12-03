@@ -2,7 +2,13 @@
 
 Reviewed **3 December 2026 (Europe/Berlin)**.
 
-## Verdict
+## Submission follow-through
+
+[Catalog PR #309](https://github.com/busy-app/busy-apps-catalog/pull/309) was opened by `btutal` on 3 December 2026 at 22:45 UTC (23:45 CET), with contest participation and all author declarations selected in the initial PR. It submits version 0.13.0 from the reviewed source pin below and changes exactly one catalog manifest.
+
+The upstream Validate and Workflow security runs are awaiting maintainer approval (`action_required`). Catalog validation, a maintainer review and publication remain pending. See [SUBMISSION.md](SUBMISSION.md) for run links and the submission record. The audit below describes the checks performed before submission.
+
+## Verdict at review time
 
 **Ready for continued development and for the final catalog submission step.** Lights Out 0.13.0 already implements Quick Run, Five Runs and local Versus. No blocking implementation or catalog-format issue was found in this review. A prepared packet and a local preflight are not catalog approval or a contest entry.
 
@@ -67,4 +73,4 @@ Timing remains approximate: elapsed wall-clock time from draw acknowledgement, r
 - The active physical checklist uses Lights Out, while historical Five Red records remain identifiable as history.
 - Submission instructions explain the judging-version freeze and distinguish organization author from individual entrant.
 
-No runtime code, gameplay, app version, dependency pin, catalog listing, screenshot, prepared source SHA or acceptance declaration was changed by these documentation corrections. The remaining external steps are the catalog PR, its own checks and moderator publication. See [SUBMISSION.md](SUBMISSION.md).
+No runtime code, gameplay, app version, dependency pin, catalog listing, screenshot, prepared source SHA or acceptance declaration was changed by these documentation corrections. The catalog PR has since been opened with the owner's explicit authorization. The remaining external steps are maintainer workflow approval, the catalog's own checks, review and publication. See [SUBMISSION.md](SUBMISSION.md).

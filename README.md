@@ -50,6 +50,8 @@ For a loopback emulator use the same commands with `-- --addr 127.0.0.1:<device-
 
 ## Catalog and license
 
+Version **0.13.0** has been submitted in [BUSY Apps Catalog PR #309](https://github.com/busy-app/busy-apps-catalog/pull/309) with JS Apps Contest participation selected. Catalog validation and maintainer approval are pending; it is not yet a published catalog release.
+
 - [Catalog submission checklist](docs/SUBMISSION.md)
 - [Changelog](CHANGELOG.md)
 - [MIT license](LICENSE)
