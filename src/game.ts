@@ -1,6 +1,6 @@
 export type Stage = "ready" | "awaiting-release" | "lighting" | "hold" | "extinguishing" | "reacting" | "result" | "closed";
 export type Frame =
-  | { kind: "ready"; best: number | null }
+  | { kind: "ready"; best: number | null; challenge?: true }
   | { kind: "lamps"; count: number }
   | { kind: "black" }
   | { kind: "result"; text: string; caption: string; record: boolean };
@@ -21,6 +21,7 @@ type Ports = {
   report(value: Timing): void;
   exit(): void;
   lightCue?(count: number): void;
+  mode?: "quick" | "five";
   scores?: { load(): string | null; save(best: string): void };
 };
 type Work = { frame: Frame; token: number; onStart?: () => void; onAck?: () => void };
@@ -29,6 +30,7 @@ export const LIGHT_MS = 1000;
 export const TIMEOUT_MS = 5000;
 const MAX_DRAW_MS = 1000;
 const MAX_TIMER_SLIP_MS = 500;
+const SERIES_LENGTH = 5;
 
 function readBest(p: Ports): number | null {
   try {
@@ -41,6 +43,20 @@ function readBest(p: Ports): number | null {
 
 export function createGame(p: Ports) {
   let best = readBest(p);
+  const challenge = p.mode === "five";
+  const attempts: (number | null)[] = [];
+
+  function readyFrame(): Frame {
+    return challenge ? { kind: "ready", best, challenge: true } : { kind: "ready", best };
+  }
+
+  function recordIfBetter(value: number): boolean {
+    if (best !== null && value >= best) return false;
+    best = value;
+    // Never access storage during the stimulus or reaction window.
+    try { p.scores?.save(String(value)); } catch { /* Keep the session best. */ }
+    return true;
+  }
   let stage: Stage = "ready";
   let token = 0;
   let down = false;
@@ -66,21 +82,27 @@ export function createGame(p: Ports) {
       sinceRequest: request === null || press === null ? null : press - request,
       sinceAck: ack === null || press === null ? null : press - ack,
     });
-    let text: string;
-    let record = false;
-    if (outcome === "reaction" && elapsed !== undefined) {
-      text = "~" + String(elapsed) + " ms";
-      if (best === null || elapsed < best) {
-        best = elapsed;
-        record = true;
-        // Never access storage during the stimulus or reaction window.
-        try { p.scores?.save(String(best)); } catch { /* Keep the session best. */ }
+    const valid = outcome === "reaction" && elapsed !== undefined;
+    const text = valid ? "~" + elapsed + " ms" : outcome === "jump" ? "JUMP START" : outcome === "timeout" ? "TOO LATE" : "RETRY";
+    if (challenge) {
+      // Equipment/clock retries are no one's fault; jumps and timeouts are not discarded.
+      if (outcome !== "retry") attempts.push(valid ? elapsed : null);
+      if (attempts.length === SERIES_LENGTH) {
+        const times = attempts.filter((ms): ms is number => ms !== null);
+        const clean = times.length === SERIES_LENGTH;
+        const median = clean ? times.sort((a, b) => a - b)[2] : null;
+        const record = median !== null && recordIfBetter(median);
+        draw({ kind: "result", text: median === null ? "NO SCORE" : "~" + median + " ms",
+          caption: clean ? (record ? "MEDIAN PB! START" : "MEDIAN  START") : (SERIES_LENGTH - times.length) + " FOUL  START",
+          record });
+        return;
       }
+      const progress = (outcome === "retry" ? "REPEAT " + (attempts.length + 1) : attempts.length + "/5") + "  START";
+      draw({ kind: "result", text, caption: progress, record: false });
+      return;
     }
-    else if (outcome === "jump") text = "JUMP START";
-    else if (outcome === "timeout") text = "TOO LATE";
-    else text = "RETRY";
-    const caption = record ? "PB!  START AGAIN" : outcome === "reaction" && best !== null ? "BEST ~" + best + "  START" : "START TO RETRY";
+    const record = valid && recordIfBetter(elapsed);
+    const caption = record ? "PB!  START AGAIN" : valid && best !== null ? "BEST ~" + best + "  START" : "START TO RETRY";
     draw({ kind: "result", text, caption, record });
   }
 
@@ -157,7 +179,7 @@ export function createGame(p: Ports) {
       invalidate();
       stage = wasReady ? "closed" : "ready";
       if (wasReady) { if (!drawing) p.exit(); }
-      else draw({ kind: "ready", best });
+      else { attempts.length = 0; draw(readyFrame()); }
       return;
     }
     if (key !== "start") return;
@@ -172,6 +194,7 @@ export function createGame(p: Ports) {
     down = true;
     if (stage === "ready" || stage === "result") {
       invalidate();
+      if (attempts.length === SERIES_LENGTH) attempts.length = 0;
       request = ack = press = null;
       stage = "awaiting-release";
     } else if (stage === "lighting" || stage === "hold") {
@@ -190,6 +213,6 @@ export function createGame(p: Ports) {
     }
   }
 
-  draw({ kind: "ready", best });
+  draw(readyFrame());
   return { input, state: () => stage };
 }

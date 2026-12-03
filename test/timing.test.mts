@@ -2,14 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createGame, type Frame, type Timing } from "../src/game.ts";
 
-function rig(scores?: { load(): string | null; save(best: string): void }, lightCue?: (count: number) => void) {
+function rig(scores?: { load(): string | null; save(best: string): void }, lightCue?: (count: number) => void, mode?: "quick" | "five") {
   let now = 10000, id = 0, exited = 0;
   let delay = false, fail = false;
   let complete: (() => void) | undefined;
   const timers = new Map<number, { at: number; fn(): void }>();
   const frames: Frame[] = [], reports: Timing[] = [];
   const g = createGame({
-    scores, lightCue,
+    scores, lightCue, mode,
     now: () => now,
     random: () => 0,
     later: (fn, ms) => { timers.set(++id, { at: now + ms, fn }); return id; },
@@ -159,4 +159,36 @@ test("cancelled or failed red draws do not beep", async () => {
   assert.deepEqual(cues, []);
   h.fail(); await h.start();
   assert.deepEqual(cues, []);
+});
+
+test("five-run score is the median, not the fastest, and another Start begins a new series", async () => {
+  let saved: string | null = null;
+  let writes = 0;
+  const h = rig({load:()=>saved,save:(v)=>{saved=v;writes++;}}, undefined, "five");
+  await h.flush();
+  assert.deepEqual(h.frames[0],{kind:"ready",best:null,challenge:true});
+  for (const [i,ms] of [300,160,240,470,180].entries()) {
+    await h.start(); await h.elapsed(5000 + ms); h.button("press"); await h.flush();
+    if (i < 4) {
+      assert.equal(writes,0);
+      assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,`${i+1}/5  START`);
+    }
+    h.button("release");
+  }
+  assert.equal(saved,"240");assert.equal(writes,1);
+  assert.deepEqual(h.frames.at(-1),{kind:"result",text:"~240 ms",caption:"MEDIAN PB! START",record:true});
+  await h.start();await h.elapsed(5200);h.button("press");await h.flush();
+  assert.equal((h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption,"1/5  START");
+});
+
+test("jumps and timeouts count as fouls; technical retries do not consume a challenge attempt", async () => {
+  const h = rig({load:()=>null,save:()=>{assert.fail("fouled series saved");}}, undefined, "five");
+  const caption=()=> (h.frames.at(-1) as Extract<Frame,{kind:"result"}>).caption;
+  await h.start();h.button("press");h.button("release");await h.flush();assert.equal(caption(),"1/5  START");
+  await h.start();await h.runLateTimer(2000);assert.equal(caption(),"REPEAT 2  START");
+  await h.start();await h.elapsed(10000);assert.equal(caption(),"2/5  START");
+  for(let i=0;i<3;i++){await h.start();await h.elapsed(5210);h.button("press");h.button("release");await h.flush();}
+  assert.deepEqual(h.frames.at(-1),{kind:"result",text:"NO SCORE",caption:"2 FOUL  START",record:false});
+  h.back();await h.flush();
+  assert.deepEqual(h.frames.at(-1),{kind:"ready",best:null,challenge:true});
 });

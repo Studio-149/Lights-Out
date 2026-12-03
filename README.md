@@ -10,6 +10,10 @@ Press and release **Start** to begin. Five red lights come on. Each red light pl
 
 ![Five red lights on the BUSY Bar front display](docs/emulator/lights-out-v030-grid-front@4x.png)
 
+## Five Runs
+
+Quick Play is still the default. In the Bar web interface, choose **Apps → Lights Out → Settings → Play mode → Five Runs**, then reopen the app. Score five clean starts and the middle time is your result. Jump starts and timeouts count as attempts and make that series ineligible for a record. A technical RETRY does not consume an attempt. Back abandons the current series. Five Runs keeps its own best.
+
 ## Playable prototype
 
 The practice round runs on the official headless emulator with firmware **1.5.1**. The download is a test package, not a catalog release. Physical display and input latency are not validated; the provisional score is an approximate elapsed time from draw acknowledgement, rounded to the nearest 10 ms. All rounds and records stay offline. There is no leaderboard or account. For quiet play, open the BUSY Bar web interface, choose **Apps → Lights Out → Settings**, turn off **Start-light sound**, and reopen the game. This does not change the Bar’s main volume.

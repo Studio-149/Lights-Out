@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "app",
+    "text": "Installed dev.studio149.lightsout 0.7.0",
+    "time": 1796333837203,
+    "at": 1796333837203
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796333837313,
+    "at": 1796333837313
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 69.8 of 128 KiB",
+    "time": 1796333838074,
+    "at": 1796333838074
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796333838542,
+    "at": 1796333838542
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796333845525,\"ack\":1796333845563,\"press\":1796333845856,\"sinceRequest\":331,\"sinceAck\":293}",
+    "time": 1796333845857,
+    "at": 1796333845857
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796333853191,\"ack\":1796333853229,\"press\":1796333853405,\"sinceRequest\":214,\"sinceAck\":176}",
+    "time": 1796333853406,
+    "at": 1796333853406
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796333861457,\"ack\":1796333861495,\"press\":1796333861762,\"sinceRequest\":305,\"sinceAck\":267}",
+    "time": 1796333861762,
+    "at": 1796333861762
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796333869876,\"ack\":1796333869914,\"press\":1796333870388,\"sinceRequest\":512,\"sinceAck\":474}",
+    "time": 1796333870388,
+    "at": 1796333870388
+  },
+  {
+    "kind": "log",
+    "text": "dev.studio149.lightsout log: lights-out {\"outcome\":\"reaction\",\"request\":1796333878063,\"ack\":1796333878101,\"press\":1796333878296,\"sinceRequest\":233,\"sinceAck\":195}",
+    "time": 1796333878297,
+    "at": 1796333878297
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 72.2 of 128 KiB",
+    "time": 1796333878726,
+    "at": 1796333878727
+  },
+  {
+    "kind": "app",
+    "text": "Launch dev.studio149.lightsout (heap 128 KiB)",
+    "time": 1796333879189,
+    "at": 1796333879189
+  },
+  {
+    "kind": "app",
+    "text": "App dev.studio149.lightsout exited: quit; heap peak 70.5 of 128 KiB",
+    "time": 1796333879846,
+    "at": 1796333879847
+  }
+]

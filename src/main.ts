@@ -21,7 +21,7 @@ function elements(frame: Frame): Elements {
     );
   }
   // The draw service retains elements by ID; explicitly hide the other page's elements.
-  const warning = frame.kind === "result" && (frame.text === "JUMP START" || frame.text === "TOO LATE");
+  const warning = frame.kind === "result" && (frame.text === "JUMP START" || frame.text === "TOO LATE" || frame.text === "NO SCORE");
   const accent = grid ? clear : frame.kind === "ready" ? "#FF3047FF" : frame.record ? "#66F1B8FF" : warning ? "#FF8855FF" : "#787E8AFF";
   const subdued = grid ? clear : "#444856FF";
   result.push(
@@ -31,7 +31,7 @@ function elements(frame: Frame): Elements {
     rectangle("curb3", 70, 8, 2, 2, accent, 1),
     rectangle("curb4", 69, 11, 3, 1, subdued, 1),
   );
-  const title = grid ? " " : frame.kind === "ready" ? "LIGHTS OUT" : frame.text === "JUMP START" ? "TOO SOON" : frame.text.toUpperCase();
+  const title = grid ? " " : frame.kind === "ready" ? (frame.challenge ? "FIVE RUNS" : "LIGHTS OUT") : frame.text === "JUMP START" ? "TOO SOON" : frame.text.toUpperCase();
   const sub = grid ? " " : frame.kind === "ready" ? (frame.best === null ? "PRESS START" : "BEST ~" + frame.best + "  START") : frame.caption;
   result.push(
     { type: "text", id: "title", text: title, font: "bold", color: "#F4F5F9FF", align: "top_mid", x: 34, y: 1, z_index: 2 },
@@ -40,36 +40,41 @@ function elements(frame: Frame): Elements {
   return result;
 }
 
-// Do not beep until the app's own startup setting is known.
-let cuesEnabled = false;
-void device.AppsSettingsGet({ app_id: manifest.id }).then((settings) => {
-  cuesEnabled = settings.values?.start_sound !== false;
-}, () => { cuesEnabled = true; });
+let game: ReturnType<typeof createGame> | undefined;
+const unbind = listen("input", (event) => game?.input(event.key, event.action));
 
-let unbind: () => void;
-const game = createGame({
-  now: () => Date.now(),
-  random: () => Math.random(),
-  later: (fn, ms) => setTimeout(fn, ms),
-  cancel: (id) => clearTimeout(id),
-  draw: async (frame) => {
-    await device.DisplayDraw({ application_name: manifest.id, priority: 50, elements: elements(frame) });
-  },
-  lightCue: () => {
-    if (!cuesEnabled) return;
-    void fetch("http://localhost/api/audio/play", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ application_name: manifest.id, path: "sounds/grid-pip.snd" }),
-    }).then((response) => {
-      if (!response.ok) console.log("lights-out cue unavailable: " + response.status);
-    }, () => {});
-  },
-  report: (timing) => console.log("lights-out " + JSON.stringify(timing)),
-  scores: {
-    load: () => localStorage.getItem("best-approx-ms-v1"),
-    save: (best) => localStorage.setItem("best-approx-ms-v1", best),
-  },
-  exit: () => { setTimeout(() => unbind(), 0); },
-});
-unbind = listen("input", (event) => game.input(event.key, event.action));
+function boot(values?: Record<string, unknown>) {
+  const challenge = values?.play_mode === "five";
+  const cuesEnabled = values?.start_sound !== false;
+  const recordKey = challenge ? "best-five-median-v1" : "best-approx-ms-v1";
+  game = createGame({
+    mode: challenge ? "five" : "quick",
+    now: () => Date.now(),
+    random: () => Math.random(),
+    later: (fn, ms) => setTimeout(fn, ms),
+    cancel: (id) => clearTimeout(id),
+    draw: async (frame) => {
+      await device.DisplayDraw({ application_name: manifest.id, priority: 50, elements: elements(frame) });
+    },
+    lightCue: () => {
+      if (!cuesEnabled) return;
+      void fetch("http://localhost/api/audio/play", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ application_name: manifest.id, path: "sounds/grid-pip.snd" }),
+      }).then((response) => {
+        if (!response.ok) console.log("lights-out cue unavailable: " + response.status);
+      }, () => {});
+    },
+    report: (timing) => console.log("lights-out " + JSON.stringify(timing)),
+    scores: {
+      load: () => localStorage.getItem(recordKey),
+      save: (best) => localStorage.setItem(recordKey, best),
+    },
+    exit: () => { setTimeout(() => unbind(), 0); },
+  });
+}
+
+void device.AppsSettingsGet({ app_id: manifest.id }).then((settings) => {
+  boot(settings.values);
+}, () => { boot(); });

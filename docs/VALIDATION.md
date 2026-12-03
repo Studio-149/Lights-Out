@@ -39,3 +39,8 @@
 - Moved game audio into native app Settings, with no control or indicator on the play screens. One boolean, enabled by default, read at app startup. Changing it does not change the device volume.
 - Ten tests, typecheck and package build passed. On the official stock 1.5.1 emulator the setting muted and restored the five pips after reopening; wheel presses changed neither display nor preference; the black frame and personal best were preserved. See [final run log](emulator/lights-out-v060-log.json).
 - This supersedes the briefly developed 0.5.0 wheel toggle, which was not installed on the physical Bar.
+
+## Lights Out 0.7.0
+
+- Quick Play remains default. Five Runs is an optional mode with a distinct saved median. Unit tests cover exact median, restarting, faults, retries, and record isolation.
+- Twelve tests, typecheck and package build passed. Stock 1.5.1 emulator completed all five blackouts and scored a 270 ms median, retained Quick Play's 210 ms best and existing mute setting, and reopened with the saved median. See the [run log](emulator/lights-out-v070-log.json).
